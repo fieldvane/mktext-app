@@ -1,0 +1,1942 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Guides · mktext</title>
+    <meta name="description" content="mktext one task at a time: what is new in 1.0, a ten minute start, the ideas in one page, real tasks from start to finish, and a page for each tool you may be coming from." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="docs.css" />
+    <!-- One line, so the bars and the search can appear before docs.js has loaded; without
+         scripts the page is every topic and the full list. -->
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="wrap">
+        <a class="wordmark" href="./">mktext<span>guides</span></a>
+        <a href="./">Home</a>
+        <a href="start.html">Docs</a>
+        <a href="docs.html">Reference</a>
+        <a aria-current="page" href="guides.html">Guides</a>
+        <a href="whats-new.html">What's new</a>
+        <a href="https://github.com/fieldvane/mktext-app">GitHub</a>
+      </div>
+    </nav>
+
+    <!-- The shape of this page is docs/writing-docs.md, and apps/desktop/scripts/check-site.mjs holds
+         it to it: the list on the left names every topic in page order, every task topic has its
+         five parts in order and every coming-from topic its four, every link and drawing is where
+         and what it says. A guide explains no feature the reference does not: it links docs.html. -->
+    <div class="docs-layout">
+      <div class="docs-bar">
+        <button type="button" aria-controls="docs-groups" aria-expanded="false">☰ All guides</button>
+        <button type="button" aria-controls="on-page" aria-expanded="false"><span aria-hidden="true">▾</span> <span class="visually-hidden">Reading:</span> <span id="on-page-where">What's new in 1.0</span></button>
+      </div>
+
+      <nav class="docs-groups" id="docs-groups" aria-label="All guides">
+        <form class="docs-search" role="search" onsubmit="return false">
+          <label class="visually-hidden" for="docs-search">Search the guides</label>
+          <input id="docs-search" type="search" placeholder="Search the guides  /" autocomplete="off" spellcheck="false" />
+          <span class="docs-search-count" id="docs-search-count" aria-live="polite"></span>
+        </form>
+        <ol class="docs-results" id="docs-results" role="listbox" aria-label="Guides found" hidden></ol>
+        <section class="group">
+          <h2>Start</h2>
+          <ul>
+            <li><a href="#whats-new">What's new in 1.0</a></li>
+            <li><a href="#quickstart">Quickstart</a></li>
+            <li><a href="#ideas">The ideas in one page</a></li>
+          </ul>
+        </section>
+        <section class="group">
+          <h2>Use cases</h2>
+          <ul>
+            <li><a href="#build-and-review">Build a feature with checks</a></li>
+            <li><a href="#review-then-propose">Review before a pull request</a></li>
+            <li><a href="#ship-a-web-app">Put a web app live</a></li>
+            <li><a href="#company-week">A team's week of work</a></li>
+            <li><a href="#put-back-a-file">Put one file back</a></li>
+            <li><a href="#ui-tests-after-changes">Test your UI after every change</a></li>
+            <li><a href="#review-after-changes">Review every change with a pattern</a></li>
+            <li><a href="#offline">Work offline</a></li>
+            <li><a href="#speak-here">Speak your questions</a></li>
+            <li><a href="#pick-up">Pick up where you left off</a></li>
+            <li><a href="#ci">A pull request from your CI</a></li>
+            <li><a href="#routine-away">Work while you are away</a></li>
+            <li><a href="#vs-code-workspace">An agent in each project</a></li>
+            <li><a href="#compare-shapes">One agent, a pattern or a team?</a></li>
+          </ul>
+        </section>
+        <section class="group">
+          <h2>Coming from</h2>
+          <ul>
+            <li><a href="#from-claude-code">Claude Code</a></li>
+            <li><a href="#from-cursor">Cursor</a></li>
+            <li><a href="#from-codex">Codex</a></li>
+            <li><a href="#from-herdr">herdr</a></li>
+          </ul>
+        </section>
+      </nav>
+
+      <!-- Filled by docs.js with the parts of the topic being read. -->
+      <nav class="on-page" id="on-page" aria-label="On this guide"></nav>
+
+      <article>
+        <header class="docs-head">
+          <span class="eyebrow">Guides</span>
+          <h1>One task, start to finish</h1>
+          <p class="lede">Each guide is one real job, named by what you get. It opens with an example,
+          then walks the job from what you need to what you have at the end. The <a href="docs.html">reference</a> explains every feature; these
+          pages show how they fit together.</p>
+          <p class="page-facts"><span>Updated 1 Dec 2026</span></p>
+          <nav class="start-here" aria-label="Start here">
+            <p>Start here</p>
+            <ul>
+              <li><a href="#quickstart">I have ten minutes</a></li>
+              <li><a href="#ideas">What do these words mean?</a></li>
+              <li><a href="start.html#which-tool">Which tool do I use?</a></li>
+              <li><a href="#build-and-review">Have two tools check each other</a></li>
+              <li><a href="#offline">I have no key and no plan</a></li>
+              <li><a href="#from-claude-code">I use Claude Code</a></li>
+              <li><a href="#from-cursor">I use Cursor</a></li>
+            </ul>
+          </nav>
+        </header>
+
+        <!-- ================================================================== Start -->
+        <section id="start">
+          <div class="group-head">
+            <h2>Start</h2>
+            <p>What 1.0 is, a first change in five minutes, and the words the rest of the guides use.</p>
+          </div>
+
+          <section class="topic guide" id="whats-new">
+            <h3>What's new in 1.0 <a class="anchor" href="#whats-new" aria-label="Link to “What's new in 1.0”">#</a></h3>
+            <p class="lede">1.0 is the first release. Beside the notepad, it turns the agent tools
+            you already use into work you can plan, check, read and undo.</p>
+            <p>The notepad is the base: Markdown files in your own folder, labels, links, diagrams,
+            your own terminal and your own git. See <a href="docs.html#notes">Notes and folders</a>.
+            What follows is the agent side. Each linked word is defined in
+            <a href="#ideas">The ideas in one page</a>.</p>
+
+            <h4 id="whats-new-together">Agents that work together <a class="anchor" href="#whats-new-together" aria-label="Link to “Agents that work together”">#</a></h4>
+            <ul>
+              <li><strong>Patterns.</strong> A <a href="#ideas-pattern">pattern</a> is a note that
+              plans work across your tools, step by step. <em>◇ New pattern…</em> offers eight
+              starters, among them Cross-vendor review, Build and ship and Review my changes.</li>
+              <li><strong>Gates.</strong> A <a href="#ideas-gate">gate</a> is a check a step must
+              pass. Every run ends in one word: verified, assisted, unverified, failed or
+              stopped.</li>
+              <li><strong>Agents as notes.</strong> An <a href="#ideas-agent">agent</a> is a note with
+              a role, a tool and the most it may do. <em>◇ New agent…</em> offers seven.</li>
+              <li><strong>Agents that start agents.</strong> A step may start the agents you named,
+              and they talk on the run's <a href="#ideas-channel">channel</a>, which you can read
+              and post to.</li>
+              <li><strong>Teams.</strong> A <a href="#ideas-team">team</a> puts agents under a lead.
+              <em>◇ New team…</em> makes one of five company starters, with a board and a routine
+              written paused.</li>
+            </ul>
+
+            <h4 id="whats-new-attention">Knowing what wants you <a class="anchor" href="#whats-new-attention" aria-label="Link to “Knowing what wants you”">#</a></h4>
+            <ul>
+              <li>Every conversation, run and step wears a mark: ● waiting for you, ◌ working,
+              ✓ done, ✕ stopped or failed.</li>
+              <li>Activity opens on the Inbox, headed by team where you have teams, with what finished
+              since you last looked. <em>Keep as a note</em> keeps it as a digest.</li>
+              <li>A desktop notification says when an agent starts waiting for you, while mktext is
+              in the background.</li>
+              <li>A run stopped when mktext closed is offered <em>Carry on…</em> when you open the
+              folder again.</li>
+            </ul>
+
+            <h4 id="whats-new-code">Code you can read and undo <a class="anchor" href="#whats-new-code" aria-label="Link to “Code you can read and undo”">#</a></h4>
+            <ul>
+              <li>A turn's foot counts the code it changed. Each file opens by line, to read, with
+              nothing to accept.</li>
+              <li><em>↩ Put back this file</em> sets one file's changes aside in git's stash.</li>
+              <li>Comments on lines and passages go with your next question.</li>
+              <li><em>Review my changes…</em> has claude review and codex critique, every cited line
+              checked against your change.</li>
+              <li><em>Propose it…</em> opens a pull request whose body is the run's
+              <a href="#ideas-record">record</a>.</li>
+            </ul>
+
+            <h4 id="whats-new-models">Your own models <a class="anchor" href="#whats-new-models" aria-label="Link to “Your own models”">#</a></h4>
+            <ul>
+              <li>mktext's own agent answers through a provider you add, its key kept in your
+              system's keychain.</li>
+              <li>A model on this computer (Ollama, LM Studio, llama.cpp or vLLM) is found in one
+              press, with no key.</li>
+              <li><code>/model</code> moves a conversation with mktext's own agent to another model,
+              between turns.</li>
+              <li>A long conversation with mktext's own agent is summarised near the model's limit,
+              the model told to keep every decision.</li>
+              <li>The first run opens <a href="docs.html#setup">Setup</a>: a tool, a key or a model
+              on this computer, each a light, and the tool installed on your press.</li>
+            </ul>
+
+            <h4 id="whats-new-tools">More from the tools you have <a class="anchor" href="#whats-new-tools" aria-label="Link to “More from the tools you have”">#</a></h4>
+            <ul>
+              <li>claude and codex fork a conversation through their own session, in a checkout of
+              its own.</li>
+              <li><code>/btw</code> asks a side question while a conversation works.</li>
+              <li>claude's plan under ◌ Read becomes a card you approve.</li>
+              <li>Chrome DevTools is on the Shelf's <em>Web app</em> kit, and its pictures land in
+              <code>attachments/</code>.</li>
+              <li>Your notes and record can be offered to your tools as an MCP server that only
+              reads.</li>
+            </ul>
+
+            <h4 id="whats-new-away">Shipping, and work away from the window <a class="anchor" href="#whats-new-away" aria-label="Link to “Shipping, and work away from the window”">#</a></h4>
+            <ul>
+              <li>Build and ship plans, builds and checks an app, and you publish it to gzer0.app in
+              one press.</li>
+              <li>Your system's own scheduler can run your routines while the window is shut.</li>
+              <li><code>mktext run</code> runs a pattern or asks a team from a terminal. Installed,
+              the command is called <code>mktext-cli</code>, and these guides write it
+              <code>mktext</code> for short. <a href="docs.html#install">Install</a>
+              says where each installer puts it.</li>
+              <li>A recipe runs a pattern in your own GitHub Actions and opens a pull request.</li>
+              <li><code>mktext bench</code> compares one agent, a pattern and a team on the same
+              tasks.</li>
+            </ul>
+
+            <h4 id="whats-new-not">Not in 1.0 <a class="anchor" href="#whats-new-not" aria-label="Link to “Not in 1.0”">#</a></h4>
+            <dl class="limits">
+              <div><dt>A turn's own task list</dt><dd>Not drawn. No tool sent one when it was
+              recorded, and mktext draws nothing a tool does not say.</dd></div>
+              <div><dt>gemini and pi</dt><dd>Not offered. The tools are <code>claude</code>,
+              <code>codex</code>, <code>cursor-agent</code> and mktext's own agent.</dd></div>
+              <div><dt>macOS and Windows</dt><dd>Installers are built for both, but mktext is used
+              daily on Linux only. Most features have not been tried by hand on either. The installers
+              are unsigned until the certificates are bought: see
+              <a href="docs.html#install">Install</a>.</dd></div>
+              <div><dt>A pattern in your CI</dt><dd>The recipe was rehearsed on Linux and has never
+              run on a GitHub runner. It needs a release that carries
+              <code>mktext-cli-linux-x64</code>.</dd></div>
+              <div><dt>Routing for mktext's own agent</dt><dd>No fallback model, no stronger model
+              after a failed gate, no sub-agents of its own. You move it with
+              <code>/model</code>.</dd></div>
+              <div><dt>A run that outlives the window</dt><dd>Closing mktext stops what runs.
+              Routines, <code>mktext run</code> and your CI run without the window.</dd></div>
+              <div><dt>A first real publish to gzer0</dt><dd>Built, and not yet made: gzer0's server
+              refused new projects when this was written. Nothing is undone when it refuses.</dd></div>
+              <div><dt>A first real pull request</dt><dd><em>Propose it…</em> was tested against a
+              stand-in for <code>gh</code>, and has not yet opened a real pull request.</dd></div>
+              <div><dt>Encrypted secrets</dt><dd>Not built. Do not store secrets in notes: see
+              <a href="docs.html#not-yet">Not built yet</a>.</dd></div>
+            </dl>
+          </section>
+
+          <section class="topic quickstart" id="quickstart">
+            <h3>Quickstart <a class="anchor" href="#quickstart" aria-label="Link to “Quickstart”">#</a></h3>
+            <p class="lede">Have an agent fix one small thing in your project, and read every line it
+            changed, in under five minutes. Then make a pattern and a trigger in five more.</p>
+
+            <h4 id="quickstart-install">Install <a class="anchor" href="#quickstart-install" aria-label="Link to “Install”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Download it</strong>From
+              <a href="https://github.com/fieldvane/mktext-app/releases">GitHub Releases</a>, take the
+              installer for your system. Linux has a <code>.deb</code>, <code>.rpm</code> or
+              <code>.AppImage</code>, macOS a <code>.dmg</code>, and Windows a <code>.msi</code> or
+              the setup <code>.exe</code>. On Linux, the one-line script in
+              <a href="docs.html#install">Install</a> picks one and checks it for you.</div></li>
+              <li><div><strong>Open it</strong>Run the installer, then open mktext. Nothing is
+              code-signed yet, so your system may stop it once. Each system's fix is just
+              below.</div></li>
+            </ol>
+            <dl class="limits">
+              <div><dt>Linux: the AppImage does not open</dt><dd>A downloaded file is not yet allowed
+              to run. Run <code>chmod +x</code> and the file's name, or use the install script, which
+              does it for you. Under WSL the AppImage does not start at all: install the
+              <code>.deb</code>.</dd></div>
+              <div><dt>macOS: "damaged" or "unidentified developer"</dt><dd>Drag mktext to
+              Applications, then run <code>xattr -dr com.apple.quarantine
+              /Applications/mktext.app</code> in Terminal.</dd></div>
+              <div><dt>Windows: SmartScreen stops the installer</dt><dd>Choose <em>More info</em>,
+              then <em>Run anyway</em>.</dd></div>
+            </dl>
+
+            <h4 id="quickstart-folder">Open a folder <a class="anchor" href="#quickstart-folder" aria-label="Link to “Open a folder”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Start</strong>The first launch names a folder for your notes,
+              <code>Documents/mktext</code>. Press <em>Start →</em>, then walk the eight short stops
+              with <kbd>→</kbd>.</div></li>
+              <li><div><strong>Open your project</strong>Press <kbd>Ctrl/⌘ O</kbd> and choose a
+              project folder that git keeps. It opens as it is: nothing is moved, and mktext writes
+              only what you change.</div></li>
+            </ol>
+
+            <h4 id="quickstart-agent-mode">Turn agent mode on <a class="anchor" href="#quickstart-agent-mode" aria-label="Link to “Turn agent mode on”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Say you want an agent</strong>At the end of the stops, press
+              <em>Write with an agent</em>, then <em>Continue →</em>. <a href="docs.html#setup">Setup</a>
+              shows a light for Claude Code and Git. <em>What runs?</em> shows each command first.</div></li>
+              <li><div><strong>Set them up</strong>Press <em>Set up</em>. The installers and the sign-in
+              run in the terminal one after another, and the lights turn green. Already set up, press
+              <em>Continue →</em>.</div></li>
+              <li><div><strong>Open the Agents pane</strong>Press <kbd>Ctrl/⌘ G</kbd>. Opening it
+              turns agent mode on; putting Agents away turns it off, and then nothing is started or
+              asked.</div></li>
+              <li><div><strong>Check who answers</strong><em>Talking to</em> above the conversation
+              names the tool, such as <em>claude · sonnet</em>. Press it to choose another tool or
+              model.</div></li>
+            </ol>
+
+            <h4 id="quickstart-first-change">Your first change, read and put back <a class="anchor" href="#quickstart-first-change" aria-label="Link to “Your first change, read and put back”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Ask for one small fix</strong>Type
+              <code>Find one typo in README.md and fix it.</code> and press <em>Ask ⏎</em>. The reply
+              streams, and its steps are one live line.</div></li>
+              <li><div><strong>Read what changed</strong>When the turn lands, its foot says
+              <em>code</em> and a count, such as <em>1 file, +1 −1</em>, counted by your own git.
+              Press it for one row a file, and press a row to read the change by line.</div></li>
+              <li><div><strong>Keep it, or put it back</strong><em>↩ Put back this file</em> sets that
+              file's changes aside in git's stash, after asking; <code>git stash pop</code> brings
+              them back. To keep it, press <em>History</em> at the head of the rail, then <em>Save to
+              history</em>.</div></li>
+              <li><div><strong>Find it again</strong>The conversation is an ordinary note in
+              <code>agents/</code>, listed under <em>Agents</em> in the rail, newest first.</div></li>
+            </ol>
+
+            <h4 id="quickstart-pattern">Your first pattern, described <a class="anchor" href="#quickstart-pattern" aria-label="Link to “Your first pattern, described”">#</a></h4>
+            <p>A pattern writes steps down once, each with its tool, what it may do, and the check
+            it must pass.</p>
+            <ol class="steps">
+              <li><div><strong>Describe it</strong>In the Agents box, type <code>/pattern build with
+              claude until npm test passes, then codex reviews what changed</code> and press
+              <kbd>Enter</kbd>. Or choose <em>◇ Describe a pattern…</em> in the palette,
+              <kbd>Ctrl/⌘ K</kbd>.</div></li>
+              <li><div><strong>Save it</strong>One read-only turn drafts it, and the dialog draws it.
+              Name it <code>Build and check</code> and press <em>Save</em>, which works once the
+              draft draws. The note opens in <code>patterns/</code>.</div></li>
+              <li><div><strong>Say the task</strong>Write what to build in the note, above the block.
+              Every step reads the note first.</div></li>
+              <li><div><strong>Run it on part of your folder</strong>Type
+              <code>/build-and-check src/</code> in the Agents box and press <kbd>Enter</kbd>. The
+              card shows the scope, each step's tool and its gates. Press <em>Run</em>.</div></li>
+              <li><div><strong>Read how it ended</strong>Each station fills in as its step works. The
+              run ends in one word: verified, assisted, unverified, failed or stopped.</div></li>
+            </ol>
+
+            <h4 id="quickstart-trigger">Your first trigger, armed <a class="anchor" href="#quickstart-trigger" aria-label="Link to “Your first trigger, armed”">#</a></h4>
+            <p>A trigger runs your own check after a turn changes the files it names.</p>
+            <ol class="steps">
+              <li><div><strong>Write it</strong>In any note, write the block below. Use
+              <code>run: command npx playwright test</code> instead for interface tests. The reading
+              view draws it as a card.</div></li>
+              <li><div><strong>Arm it</strong>The strip above the paper says it is not armed on this
+              computer. Press <em>Arm…</em>, read every fact, and press <em>Arm</em>.</div></li>
+              <li><div><strong>Let it run</strong>Ask claude to change a file under
+              <code>src/</code>. When the turn lands, <code>make test</code> runs under it, with
+              <em>What it printed</em>. When it fails, claude is asked to fix it in the same
+              conversation.</div></li>
+            </ol>
+            <pre><code>```trigger
+Tests after a turn
+  when: a turn changes src/
+  run: command make test
+  then: ask claude fix it
+  mode: automatic
+  tries: 2
+```</code></pre>
+            <aside class="callout note"><p><strong>Your text, on this computer.</strong> Change one
+            character of the block and it runs nothing until you arm it again. A trigger someone
+            else wrote only offers its command.</p></aside>
+
+            <h4 id="quickstart-now-what">Now what? <a class="anchor" href="#quickstart-now-what" aria-label="Link to “Now what?”">#</a></h4>
+            <ul>
+              <li><strong>Not sure which to use?</strong> A conversation, a pattern, a team, a
+              routine and a trigger, side by side: <a href="start.html#which-tool">Which tool do I
+              use?</a></li>
+              <li><strong>Learn the words.</strong> Record, grant, gate and lane, one paragraph each:
+              <a href="#ideas">The ideas in one page</a>.</li>
+              <li><strong>Ask two tools at once.</strong> One question to every tool, then
+              <em>⇆ Compare</em>: <a href="docs.html#agents-many">Several at once</a>.</li>
+              <li><strong>Run a command from the conversation.</strong> Type <code>! npm test</code>
+              in the Agents box: <a href="docs.html#agents-shell">Run a command from the
+              conversation</a>.</li>
+              <li><strong>Review before a pull request.</strong> Two tools cite your change's lines:
+              <a href="#review-then-propose">Review your changes before a pull request</a>.</li>
+              <li><strong>Run a team of agents.</strong> A lead hands your question to its members:
+              <a href="docs.html#teams">Teams</a>.</li>
+              <li><strong>Keep work running while you are away.</strong> A routine asks on a
+              schedule, even with mktext closed: <a href="#routine-away">Keep work running while you
+              are away</a>.</li>
+              <li><strong>Give your tools MCP servers.</strong> Test drive one, then add it to every
+              tool: <a href="docs.html#agents-mcp">MCP servers</a>.</li>
+              <li><strong>Let your agents search your notes.</strong> Offer mktext's record, read
+              only: <a href="docs.html#record-for-agents">Your record, for your agents</a>.</li>
+              <li><strong>Work with no key and no account.</strong> A model on this computer:
+              <a href="#offline">Work offline with a model on this computer</a>.</li>
+              <li><strong>Coming from another tool?</strong> What each thing is called here:
+              <a href="#from-claude-code">Claude Code</a>, <a href="#from-cursor">Cursor</a>,
+              <a href="#from-codex">Codex</a>.</li>
+              <li><strong>See what changed lately.</strong> Newest first, each with its topic:
+              <a href="whats-new.html">What's new</a>.</li>
+            </ul>
+            <aside class="callout note"><p><strong>Just looking?</strong> The browser preview runs the
+            same interface with no tools and no git: notes are kept in browser storage, and agents'
+            steps are scripted. Every guide below needs the desktop app.</p></aside>
+          </section>
+
+          <section class="topic guide" id="ideas">
+            <h3>The ideas in one page <a class="anchor" href="#ideas" aria-label="Link to “The ideas in one page”">#</a></h3>
+            <p class="lede">Nine ideas carry most of mktext. Each is one short paragraph here, with
+            the reference topic that explains it in full.</p>
+            <figure class="guide-drawing">
+              <svg viewBox="0 0 680 320" width="680" height="320" role="img" aria-labelledby="ideas-drawing-title">
+                <title id="ideas-drawing-title">A pattern of three steps on a thread: plan with claude reading only, build with codex editing, review with claude reading only. A gate runs npm test after build, and you are the gate after review. The steps write into your folder and keep the record in agents. Activity tells you what waits for you, and you approve, put back or keep.</title>
+                <defs>
+                  <marker id="ideas-drawing-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path class="arrow-head" d="M 0 0 L 10 5 L 0 10 z" />
+                  </marker>
+                </defs>
+                <rect class="frame" x="20" y="20" width="480" height="150" rx="12" />
+                <text class="name" x="36" y="46">A pattern: one note, its steps drawn</text>
+                <line class="thread" x1="90" y1="100" x2="460" y2="100" />
+                <circle class="station" cx="90" cy="100" r="14" />
+                <circle class="station" cx="250" cy="100" r="14" />
+                <circle class="station" cx="410" cy="100" r="14" />
+                <polygon class="gate" points="330,89 341,100 330,111 319,100" />
+                <polygon class="gate" points="462,89 473,100 462,111 451,100" />
+                <text class="small" x="330" y="78" text-anchor="middle">gate: npm test</text>
+                <text class="small" x="462" y="78" text-anchor="middle">gate: you</text>
+                <text class="name" x="90" y="136" text-anchor="middle">plan</text>
+                <text class="small" x="90" y="154" text-anchor="middle">claude · ◌ Read</text>
+                <text class="name" x="250" y="136" text-anchor="middle">build</text>
+                <text class="small" x="250" y="154" text-anchor="middle">codex · ✎ Edit</text>
+                <text class="name" x="410" y="136" text-anchor="middle">review</text>
+                <text class="small" x="410" y="154" text-anchor="middle">claude · ◌ Read</text>
+
+                <rect class="you" x="530" y="20" width="130" height="150" rx="12" />
+                <text class="name" x="546" y="46">You</text>
+                <text class="small" x="546" y="72">set each grant</text>
+                <text class="small" x="546" y="92">answer a gate</text>
+                <text class="small" x="546" y="118">Approve</text>
+                <text class="small" x="546" y="138">Put back</text>
+                <text class="small" x="546" y="158">Keep</text>
+                <line class="link" x1="530" y1="92" x2="476" y2="100" marker-end="url(#ideas-drawing-arrow)" />
+
+                <line class="link" x1="132" y1="170" x2="132" y2="218" marker-end="url(#ideas-drawing-arrow)" />
+                <text class="small" x="140" y="198">writes</text>
+                <line class="link" x1="388" y1="170" x2="388" y2="218" marker-end="url(#ideas-drawing-arrow)" />
+                <text class="small" x="396" y="198">keeps</text>
+                <line class="link" x1="595" y1="220" x2="595" y2="172" marker-end="url(#ideas-drawing-arrow)" />
+                <text class="small" x="603" y="198">tells you</text>
+
+                <rect class="box" x="20" y="220" width="225" height="80" rx="12" />
+                <text class="name" x="36" y="250">Your folder</text>
+                <text class="small" x="36" y="274">notes and code, as files</text>
+                <rect class="box" x="275" y="220" width="225" height="80" rx="12" />
+                <text class="name" x="291" y="250">The record: agents/</text>
+                <text class="small" x="291" y="274">conversations, decisions</text>
+                <rect class="box" x="530" y="220" width="130" height="80" rx="12" />
+                <text class="name" x="546" y="250">Activity</text>
+                <text class="small" x="546" y="274">waits for you</text>
+              </svg>
+              <figcaption>A pattern of three steps, each with its tool and grant, two gates, and
+              where the work lands.</figcaption>
+            </figure>
+
+            <h4 id="ideas-record">The record <a class="anchor" href="#ideas-record" aria-label="Link to “The record”">#</a></h4>
+            <p>Everything an agent does is kept as ordinary Markdown notes in <code>agents/</code>
+            in your folder: each conversation, each run, and <code>agents/decisions.md</code>, the
+            log of your verdicts. What an agent writes goes with your notes. You read, search and
+            check the record in any editor, with or without mktext. See
+            <a href="docs.html#agents-record">What a turn leaves behind</a>.</p>
+
+            <h4 id="ideas-grant">A grant, and a posture <a class="anchor" href="#ideas-grant" aria-label="Link to “A grant, and a posture”">#</a></h4>
+            <p>A grant says what an agent may do in a conversation or a step: ◌ Read, ✎ Edit,
+            ⚠ Full, or ? Ask before each change. mktext passes it to the tool as that tool's own
+            permission setting, not as a sentence the model could ignore. A posture is apart from
+            it: writing, or building software into <code>product/</code>. See
+            <a href="docs.html#agents-control">Staying in control</a>.</p>
+
+            <h4 id="ideas-pattern">A pattern, its steps and stations <a class="anchor" href="#ideas-pattern" aria-label="Link to “A pattern, its steps and stations”">#</a></h4>
+            <p>A pattern is a note holding a fenced <code>pattern</code> block: a name, its limits
+            and its steps. Each step names its tool, its grant and the steps it waits for. The
+            reading view draws each step as a station on a thread, and the stations fill in as a
+            run works. See <a href="docs.html#patterns">Patterns</a>.</p>
+
+            <h4 id="ideas-gate">A gate <a class="anchor" href="#ideas-gate" aria-label="Link to “A gate”">#</a></h4>
+            <p>A gate is what a step must pass before the run moves on: a command such as
+            <code>npm test</code>, a ticked note, its claims held to what it did, a page that
+            answers, or you. A failed gate says what it saw, what it expected and why, and the next
+            try is told exactly that. A run that passed only because you helped is assisted; one
+            with a step nothing checked is unverified.</p>
+
+            <h4 id="ideas-agent">An agent, as a note <a class="anchor" href="#ideas-agent" aria-label="Link to “An agent, as a note”">#</a></h4>
+            <p>An agent is a note holding an <code>agent</code> block: a name, a role in your words,
+            a tool and a grant. A step names it in place of a tool, and gets the narrower of the
+            two grants. <em>◇ New agent…</em> makes one in <code>team/</code>. See
+            <a href="docs.html#agents-as-notes">Agents as notes</a>.</p>
+
+            <h4 id="ideas-team">A team <a class="anchor" href="#ideas-team" aria-label="Link to “A team”">#</a></h4>
+            <p>A team is a note holding a <code>team</code> block: a lead, its members and what it
+            may spend. <em>Ask the team…</em> puts your question to the lead, which starts the
+            members it needs, each a station growing under it. See
+            <a href="docs.html#teams">Teams</a>.</p>
+
+            <h4 id="ideas-channel">The channel <a class="anchor" href="#ideas-channel" aria-label="Link to “The channel”">#</a></h4>
+            <p>In a run whose steps may start agents, the agents post to each other and to you.
+            The run's <em># Channel</em> tab shows it as it happens, and <code>agents/channels/</code>
+            keeps it as a note. See <a href="docs.html#agents-channel">The run's channel</a>.</p>
+
+            <h4 id="ideas-lane">A lane <a class="anchor" href="#ideas-lane" aria-label="Link to “A lane”">#</a></h4>
+            <p>A lane carries a reply on with another tool, or forks it with the same one, in a
+            checkout of its own. Your folder is not touched by it, and the first conversation is
+            left as it was. See <a href="docs.html#agents-many">Several at once</a>.</p>
+
+            <h4 id="ideas-put-back">Put back, and Keep <a class="anchor" href="#ideas-put-back" aria-label="Link to “Put back, and Keep”">#</a></h4>
+            <p>Nothing here offers a diff to accept. <em>Approve</em> records your verdict and
+            starts nothing. <em>↩ Put back</em> returns a note, a file or a whole turn to how it
+            was, through git's stash for code. Keeping a lane's work commits it to its own branch,
+            and the merge is typed at your terminal for you to run.</p>
+          </section>
+        </section>
+
+        <!-- ================================================================== Use cases -->
+        <section id="use-cases">
+          <div class="group-head">
+            <h2>Use cases</h2>
+            <p>One real task each, from what you need to what you have at the end.</p>
+          </div>
+
+          <section class="topic task" id="build-and-review">
+            <h3>Build a feature, checked by your tests and another tool <a class="anchor" href="#build-and-review" aria-label="Link to “Build a feature, checked by your tests and another tool”">#</a></h3>
+            <p class="lede">At the end, codex has built a change on a branch, its tests pass, and
+            claude has reviewed it without touching a file.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>Write the task above the block in <code>patterns/cross-vendor-review.md</code>. Type this
+              in the Agents box, then press <em>Run</em> on its card. codex builds until
+              <code>npm test</code> passes, and claude reviews at ◌ Read.</p>
+              <pre><code>/cross-vendor-review web/</code></pre>
+            </div>
+
+            <h4 id="build-and-review-need">You need <a class="anchor" href="#build-and-review-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>The desktop app. The browser preview runs no tools.</li>
+              <li><code>codex</code> and <code>claude</code>, installed and signed in.</li>
+              <li>A folder git keeps, with at least one version saved, since the run works on a
+              branch.</li>
+              <li>A command that tests the work, such as <code>npm test</code>.</li>
+            </ul>
+
+            <h4 id="build-and-review-steps">Steps <a class="anchor" href="#build-and-review-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Turn agent mode on</strong><kbd>Ctrl/⌘ G</kbd> opens the Agents pane.
+              The mode stays on behind another pane. With Agents put away, nothing is
+              started.</div></li>
+              <li><div><strong>Make the pattern</strong><kbd>Ctrl/⌘ K</kbd>, <em>◇ New pattern…</em>,
+              then <em>Cross-vendor review</em>. <code>patterns/cross-vendor-review.md</code>
+              opens.</div></li>
+              <li><div><strong>Say what to build</strong>Write the task in the note, above the
+              block. Both steps are told to read the note first.</div></li>
+              <li><div><strong>Check the gate</strong>The build step's gate is
+              <code>command npm test</code>, tried up to three times. Write your own test command
+              there if it differs.</div></li>
+              <li><div><strong>Read the card</strong>Press <em>▶ Run</em> on the drawing. The card
+              says where it works, its limits ($4.00 and 90 minutes), each step's tool, grant and
+              gates. To keep the work to one part of the folder, type it in <em>Scope</em>, as
+              <code>web/</code>, or type <code>/cross-vendor-review web/</code> in the Agents box
+              instead. Press <em>Run</em>.</div></li>
+              <li><div><strong>Watch it build</strong>The build station fills in. Its gate gets a
+              dashed tab of its own, <em>⚙ npm test</em>, where you read the command's output as it
+              prints.</div></li>
+              <li><div><strong>Read a failed try</strong>A failed gate says what it saw, what it
+              expected and a diagnosis. The next try is told the same, with the gate's last
+              lines.</div></li>
+              <li><div><strong>Answer the review</strong>claude reviews at ◌ Read, so it changes
+              nothing. A card comes up over the note: what it said, what changed, what each claim
+              rests on. Press <em>Approve</em>, or write what to change and press <em>Ask for
+              changes</em>.</div></li>
+              <li><div><strong>Take the work</strong>The run ends assisted, because you answered its
+              gate. <em>Merge in the terminal</em> on the drawing's bar types the <code>git
+              merge</code> line; you press Enter.</div></li>
+            </ol>
+
+            <h4 id="build-and-review-get">What you get <a class="anchor" href="#build-and-review-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>A branch holding codex's work, never your folder until you merge it.</li>
+              <li>The run's note in <code>agents/patterns/</code>: each step, its tries, each gate
+              and what it saw, and what the run left to maintain.</li>
+              <li>Each step's conversation, which opens and carries on like any other.</li>
+              <li>Your answer at the gate, in <code>agents/decisions.md</code> as <em>Gate ·
+              Approved</em>.</li>
+            </ul>
+
+            <h4 id="build-and-review-wrong">If it goes wrong <a class="anchor" href="#build-and-review-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt><em>▶ Run</em> is greyed</dt><dd>It says why: agent mode is off, the block
+              does not read, or a step's tool is not installed.</dd></div>
+              <div><dt>The block shows a numbered line</dt><dd>A mistake names its line and what
+              would have been understood. Fix it and the drawing comes back.</dd></div>
+              <div><dt>Three failed tries</dt><dd>The step fails and the run stops there. Read its
+              tab's gate lines, fix the task or the test, and run it again.</dd></div>
+              <div><dt>A step failed as unsafe</dt><dd>A tool started with wider permissions than its
+              grant, or the read-only review changed its checkout. It is not tried again.</dd></div>
+              <div><dt>mktext closed mid-run</dt><dd>When you open the folder again, the status line
+              offers <em>Carry on…</em>. What passed stays passed.</dd></div>
+            </dl>
+
+            <h4 id="build-and-review-more">Read more <a class="anchor" href="#build-and-review-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#patterns">Patterns</a>: every key a step takes, and every
+              limit.</li>
+              <li><a href="docs.html#agents-control">Staying in control</a>: what each grant
+              allows.</li>
+              <li><a href="docs.html#agents-attention">What wants you</a>: how a waiting gate is
+              shown and told.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="review-then-propose">
+            <h3>Review your changes before a pull request <a class="anchor" href="#review-then-propose" aria-label="Link to “Review your changes before a pull request”">#</a></h3>
+            <p class="lede">At the end, two tools have read your change and cited its lines, and a
+            pull request on GitHub carries the run's record as its body.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>Ask claude to change a file, then type this in the Agents box and press <em>Run</em>.
+              Two tools review what the conversation changed and cite its lines. Once the work is on
+              a branch of its own, <em>Propose it…</em> opens the pull request.</p>
+              <pre><code>/review-my-changes changes</code></pre>
+            </div>
+
+            <h4 id="review-then-propose-need">You need <a class="anchor" href="#review-then-propose-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>The desktop app, with <code>claude</code> and <code>codex</code> signed in.</li>
+              <li>A folder git keeps, with a first version saved and a change not saved yet.</li>
+              <li>For the pull request: a remote on GitHub, and GitHub's <code>gh</code> signed
+              in.</li>
+            </ul>
+
+            <h4 id="review-then-propose-steps">Steps <a class="anchor" href="#review-then-propose-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Open History</strong>Press <em>History</em> at the head of the rail.
+              Under the box, <em>Review my changes…</em> sits beside <em>↺ Discard all</em>; the
+              palette has it too.</div></li>
+              <li><div><strong>Start the review</strong>Press it, with agent mode on.
+              <code>patterns/review-my-changes.md</code> opens, made the first time, with its card.
+              Both steps read <code>git diff --relative HEAD</code>. Press <em>Run</em>.</div></li>
+              <li><div><strong>Or review what an agent just did</strong>In the Agents box, with the
+              conversation open, type <code>/review-my-changes changes</code> and press
+              <kbd>Enter</kbd>. The card's scope is what that conversation changed since your last
+              commit, "what the conversation … changed · 3 files", and the reviewers count only those
+              lines.</div></li>
+              <li><div><strong>Read what was cited</strong>claude reviews, then codex critiques the
+              review. Each cites lines as <code>src/app.ts:12</code>, and its claims gate holds every
+              line to your change.</div></li>
+              <li><div><strong>Check a citation</strong>Press a station for its tab. A line outside
+              your change is said, not seen, and fails the step.</div></li>
+              <li><div><strong>Fix, then save</strong>Change what the review found, then <em>Save to
+              history</em>.</div></li>
+              <li><div><strong>Put the work on a branch</strong><em>Propose it…</em> is offered for a
+              run's own branch and a kept lane's, never your own. Run a pattern with
+              <code>runs: on a branch</code>, or keep a lane's work with <em>Keep codex's
+              work…</em>.</div></li>
+              <li><div><strong>Review that branch</strong>Write the branch's name in place of
+              <code>changes</code> on both <code>reviews:</code> lines, and run the review again. It
+              reads what the branch changed since it left yours.</div></li>
+              <li><div><strong>Propose it</strong>Press <em>Propose it…</em> beside <em>Merge in the
+              terminal</em>, or on the lane's tab row. The card shows the <code>git push</code> and
+              <code>gh api</code> commands, who can read the repository, the title and the
+              body.</div></li>
+              <li><div><strong>Send it</strong>Press <em>Propose it</em>. <em>Open it</em> on the
+              status line opens the pull request in your browser.</div></li>
+            </ol>
+            <aside class="callout careful"><p><strong>Not yet tried on GitHub itself.</strong>
+            Proposing was tested against a stand-in for <code>gh</code>. Make your first pull
+            request on a repository you can throw away.</p></aside>
+
+            <h4 id="review-then-propose-get">What you get <a class="anchor" href="#review-then-propose-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>Each step's tab, with every cited line marked seen or said, not seen.</li>
+              <li>A pull request whose body is the record: what ran, what each step decided, the
+              gates and how each came out.</li>
+              <li>Nothing in the body notifies anyone: mentions and issue numbers are put in code,
+              and lines that look like a secret are left out.</li>
+            </ul>
+
+            <h4 id="review-then-propose-wrong">If it goes wrong <a class="anchor" href="#review-then-propose-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt>Nothing to review</dt><dd>A folder git does not keep, or one with no first
+              version, is said before anything is made.</dd></div>
+              <div><dt>A branch is refused</dt><dd>It must be one this folder has, its name letters,
+              figures and <code>. _ / + -</code>.</dd></div>
+              <div><dt>"the record changed; look again"</dt><dd>The record or the branch moved after
+              the card opened. Press <em>Propose it…</em> again.</dd></div>
+              <div><dt>No <em>Propose it…</em></dt><dd>The run is still going, or the branch is your
+              own. A pull request of your own branch is still yours to open, with <code>gh</code> or
+              on GitHub.</dd></div>
+              <div><dt>The push is refused</dt><dd>Your git settings send pushes to another
+              repository. The card refuses rather than push somewhere you were not shown.</dd></div>
+            </dl>
+
+            <h4 id="review-then-propose-more">Read more <a class="anchor" href="#review-then-propose-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#patterns">Patterns</a>: how a reviewing step's citations are
+              checked.</li>
+              <li><a href="docs.html#version-control">Version control</a>: History, Save to history,
+              and proposing a branch.</li>
+              <li><a href="docs.html#agents-many">Several at once</a>: lanes, and keeping their
+              work.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="ship-a-web-app">
+            <h3>Put a small web app live on gzer0 <a class="anchor" href="#ship-a-web-app" aria-label="Link to “Put a small web app live on gzer0”">#</a></h3>
+            <p class="lede">At the end, a web app you described in a paragraph runs in Live, passes
+            its tests and its build, and is published on gzer0.app.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>Make <em>Build and ship</em> from <em>◇ New pattern…</em>. Under <em>What to
+              build</em>, write <code>A page that counts down to the new year</code>. Press <em>▶
+              Run</em>, approve the plan and the app, then press <em>Publish product/app to
+              gzer0…</em>.</p>
+            </div>
+
+            <h4 id="ship-a-web-app-need">You need <a class="anchor" href="#ship-a-web-app-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>The desktop app, with <code>claude</code> and <code>codex</code> signed in.</li>
+              <li>A folder git keeps, and Node.js 20 or newer with npm.</li>
+              <li>A GitHub account to publish, and GitHub's <code>gh</code>. The card helps with
+              both.</li>
+            </ul>
+
+            <h4 id="ship-a-web-app-steps">Steps <a class="anchor" href="#ship-a-web-app-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Make the pattern</strong><kbd>Ctrl/⌘ K</kbd>, <em>◇ New pattern…</em>,
+              then <em>Build and ship</em>. <code>patterns/build-and-ship.md</code> opens.</div></li>
+              <li><div><strong>Say what to build</strong>Under <em>What to build</em>, write what the
+              app is for, such as "A page that counts down to the new year". Unless you say
+              otherwise, it is a Vite web app in <code>product/app</code>.</div></li>
+              <li><div><strong>Run it</strong>With agent mode on, press <em>▶ Run</em> on the
+              drawing. The card lists the build's two npm gates. Press <em>Run</em>.</div></li>
+              <li><div><strong>Approve the plan</strong>claude plans into
+              <code>plans/product.md</code>, reading only, then waits for you. Read the plan on the
+              card and press <em>Approve</em>, or ask for changes.</div></li>
+              <li><div><strong>Let codex build</strong>It builds until
+              <code>npm --prefix product/app test</code> and <code>run build</code> pass, three tries
+              at most. Each npm gate gets a dashed tab.</div></li>
+              <li><div><strong>Approve the app</strong>claude checks it and waits for you. Press
+              <em>Approve</em>. Under the drawing: <em>Assisted</em>, what the run left to maintain,
+              and <em>Publish product/app to gzer0…</em>.</div></li>
+              <li><div><strong>Try it here first</strong><kbd>Ctrl/⌘ Shift R</kbd> opens Live. Press
+              <em>▶ Run</em>: the app runs on this computer, with its output, console and failed
+              requests in the drawer.</div></li>
+              <li><div><strong>Let claude see it too</strong><kbd>Ctrl/⌘ M</kbd>, <em>Shelf</em>, the
+              <em>Web app</em> kit: add Chrome DevTools to claude. Back in the Agents pane,
+              <kbd>Ctrl/⌘ G</kbd>, ask claude "open the app and show me a picture of it".</div></li>
+              <li><div><strong>Publish it</strong>Press <em>Publish product/app to gzer0…</em>. The
+              first time, the card signs you in to gzer0 and GitHub, then asks <em>Who can see the
+              code?</em> and where to publish: <em>Production</em> or <em>Preview</em>.</div></li>
+              <li><div><strong>Publish again later</strong>Live's bar says <em>● Live · up to
+              date</em>, or how many changes are not published. Pressing it again asks
+              nothing.</div></li>
+            </ol>
+            <aside class="callout careful"><p><strong>Not yet published for real.</strong> Publishing
+            is built and tested, but no first publish has reached gzer0 yet: its server refused new
+            projects when this was written.</p></aside>
+
+            <h4 id="ship-a-web-app-get">What you get <a class="anchor" href="#ship-a-web-app-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>The plan in <code>plans/product.md</code>, and the app in
+              <code>product/app</code>, gathered under <em>▣ Product</em>.</li>
+              <li>The run's account: verified or assisted, and the files, lines and dependencies it
+              left to maintain.</li>
+              <li>claude's picture of the page in <code>attachments/</code>, kept in its
+              record.</li>
+              <li>Your folder's history on GitHub, and the app live on gzer0.app.</li>
+            </ul>
+
+            <h4 id="ship-a-web-app-wrong">If it goes wrong <a class="anchor" href="#ship-a-web-app-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt>No Publish under the drawing</dt><dd>It is offered only when the run came out
+              verified or assisted, in a folder with a history, in the window it ran in.
+              Otherwise use <em>⇪ Publish</em> in Live's bar.</dd></div>
+              <div><dt>gzer0 refuses</dt><dd>The card marks the step that failed, in gzer0's own
+              words, and says what still holds. Nothing is undone; press <em>Publish again</em>
+              later.</dd></div>
+              <div><dt>Claude asks before each picture</dt><dd>Under ✎ Edit, press <em>⌁ servers</em>
+              under the question box and let Chrome DevTools' tools run without asking.</dd></div>
+              <div><dt>Public means public</dt><dd><em>Who can see the code?</em> rests on
+              <em>Private</em>. The whole folder's history goes to GitHub, not only the app, so
+              choose <em>Public</em> with care.</dd></div>
+              <div><dt>The live site broke</dt><dd><em>↶ Put back the previous version</em> returns
+              it to what was live before. Your code stays as it is.</dd></div>
+            </dl>
+
+            <h4 id="ship-a-web-app-more">Read more <a class="anchor" href="#ship-a-web-app-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#patterns">Patterns</a>: Build and ship, and publishing from a
+              run.</li>
+              <li><a href="docs.html#live">Live</a>: running, pointing, pictures and the drawer.</li>
+              <li><a href="docs.html#publish">Publish</a>: the first press, previews and putting
+              back.</li>
+              <li><a href="docs.html#agents-mcp">MCP servers</a>: the Shelf and its kits.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="company-week">
+            <h3>Get a week's work done by a team of agents <a class="anchor" href="#company-week" aria-label="Link to “Get a week's work done by a team of agents”">#</a></h3>
+            <p class="lede">At the end of the week, a team of agents has answered your questions,
+            kept its board, briefed you each morning, and left you a digest of what it did.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>Choose <em>◇ New team…</em> in the palette and press <em>Operations</em>. On its card,
+              press <em>Ask the team…</em>, type <code>What needs doing this week?</code> and press
+              <em>Ask</em>. The lead hands the work out.</p>
+            </div>
+
+            <h4 id="company-week-need">You need <a class="anchor" href="#company-week-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>The desktop app. The preview draws a team but runs no agent.</li>
+              <li>The tools its agents run on, signed in. Each starter's note names them: every
+              agent of <em>Operations</em> runs on claude.</li>
+            </ul>
+
+            <h4 id="company-week-steps">Steps <a class="anchor" href="#company-week-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Make the team</strong><kbd>Ctrl/⌘ K</kbd> and <em>◇ New team…</em>.
+              Five cards: <em>Software product</em>, <em>Research lab</em>, <em>Content
+              studio</em>, <em>Operations</em>, <em>Personal assistant</em>. Press
+              <em>Operations</em>.</div></li>
+              <li><div><strong>Read what was made</strong><code>team/operations/team.md</code> opens,
+              and the status line counts the notes made and names its routine, paused in Routines.
+              Each agent is a note in the same folder.</div></li>
+              <li><div><strong>Tell it your work</strong>Open <code>team/operations/board.md</code>
+              and write what the team looks after. The lead reads the board before it decides
+              anything.</div></li>
+              <li><div><strong>Ask the team</strong><kbd>Ctrl/⌘ 3</kbd> shows the team's card. With agent
+              mode on, press <em>Ask the team…</em> on it, or above the paper. Type what you need. Open <em>Told</em> to read what the lead will
+              be told, then press <em>Ask</em>.</div></li>
+              <li><div><strong>Watch the work handed out</strong>The lead starts the members it
+              needs, each a station growing under it. Press one for its tab.</div></li>
+              <li><div><strong>Read the channel</strong>Press <em># Channel</em>, the last tab. A
+              question to you is pinned on top in amber: type your answer and press
+              <em>Answer</em> with the agent's name.</div></li>
+              <li><div><strong>Get a brief each morning</strong>Open Routines,
+              <kbd>Ctrl/⌘ Shift O</kbd>. <em>Operations morning brief</em> is paused; press
+              <em>Resume</em>. Each weekday at 08:30 it writes the brief at the top of the
+              board.</div></li>
+              <li><div><strong>Do the weekly numbers</strong>Agent mode is still on behind Routines:
+              the Agents control keeps its coral mark. Open
+              <code>team/operations/weekly-numbers.md</code>, press <em>▶ Run</em>, then
+              <em>Run</em>.</div></li>
+              <li><div><strong>Look back at the week</strong><kbd>Ctrl/⌘ J</kbd> opens Activity on
+              its Inbox, headed by team. <em>Finished since you last looked</em> lists what ended,
+              and each run says what it spent of its limit.</div></li>
+              <li><div><strong>Keep a digest</strong>Press <em>Keep as a note</em> beside the Inbox's
+              heading. <code>digests/</code> gets today's note of links, with each team's spend this
+              week.</div></li>
+            </ol>
+
+            <h4 id="company-week-get">What you get <a class="anchor" href="#company-week-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>A team in <code>team/operations/</code>: its note, a board, four agents, a pattern
+              and the notes it reads, all ordinary notes you can rewrite.</li>
+              <li>Each question's run in <code>agents/patterns/</code>, your words under
+              <code>## Asked</code> and who started whom under <code>## Started</code>.</li>
+              <li>The channel as a note in <code>agents/channels/</code>.</li>
+              <li>A digest in <code>digests/</code>, links only, never what you asked.</li>
+            </ul>
+
+            <h4 id="company-week-wrong">If it goes wrong <a class="anchor" href="#company-week-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt>The starter is refused</dt><dd>A team is made once, and not where an agent
+              or routine name is already used. Rename yours, or the starter's notes once
+              made.</dd></div>
+              <div><dt><em>Ask the team…</em> is greyed</dt><dd>Turn agent mode on: with it off,
+              mktext runs nothing.</dd></div>
+              <div><dt>The question is refused</dt><dd>It is empty, longer than 4,000 characters, or
+              looks like it holds a secret.</dd></div>
+              <div><dt>The brief did not run</dt><dd>Routines run while mktext is open with Agents,
+              Activity or Routines, or through your system's scheduler: see
+              <a href="#routine-away">A routine while you are away</a>.</dd></div>
+              <div><dt>A team on a schedule</dt><dd>A routine cannot ask a team yet. You ask it,
+              from the window or a terminal.</dd></div>
+            </dl>
+
+            <h4 id="company-week-more">Read more <a class="anchor" href="#company-week-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#teams">Teams</a>: the block, the card and the starters.</li>
+              <li><a href="docs.html#agents-channel">The run's channel</a>: posting, questions and
+              Lanes.</li>
+              <li><a href="docs.html#agents-attention">What wants you</a>: the Inbox by team, and the
+              digest.</li>
+              <li><a href="docs.html#agents-starting">Agents that start agents</a>: how the lead
+              starts its members.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="put-back-a-file">
+            <h3>Keep the good part of an agent's change, and put one file back <a class="anchor" href="#put-back-a-file" aria-label="Link to “Keep the good part of an agent's change, and put one file back”">#</a></h3>
+            <p class="lede">At the end, you have read every line a turn changed, kept what you
+            liked, and set one file's changes aside where git can bring them back.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>Ask claude <code>Rename total to subtotal in cart.ts and its test.</code> Press the
+              count on the turn's foot, such as <em>2 files, +12 −3</em>, and read each row by line.
+              Then press <em>↩ Put back this file</em> on the one you do not want.</p>
+            </div>
+
+            <h4 id="put-back-a-file-need">You need <a class="anchor" href="#put-back-a-file-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>The desktop app, and a tool that edits files, signed in.</li>
+              <li>A folder git keeps. Without a history, the foot says <em>git could not
+              say</em>.</li>
+            </ul>
+
+            <h4 id="put-back-a-file-steps">Steps <a class="anchor" href="#put-back-a-file-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Ask for a change</strong>In the Agents pane, ask claude to change two
+              source files, at ✎ Edit.</div></li>
+              <li><div><strong>Read the count</strong>When the turn lands, its foot says
+              <em>code</em> and a count such as <em>2 files, +12 −3</em>, counted by your own git from
+              where the turn began.</div></li>
+              <li><div><strong>Open the change</strong>Press the count: one row a file. A row opens
+              the change by line. Nothing there accepts or rejects.</div></li>
+              <li><div><strong>Comment on a line</strong>Point at a line and press the
+              <code>+</code> in its margin. Type, then <kbd>Enter</kbd>: the comment waits in the
+              agent's box as a chip.</div></li>
+              <li><div><strong>Ask about your comments</strong>Ask "look at my comments". They go
+              with the question, and the record says so under what you asked.</div></li>
+              <li><div><strong>Put one file back</strong>Press <em>↩ Put back this file</em> on its
+              row, then confirm. The file is as last saved, and its changes wait in git's
+              stash.</div></li>
+              <li><div><strong>Or the whole turn</strong>In History, <em>↩ Put back</em> on the
+              turn's heading does the same for every file it changed.</div></li>
+            </ol>
+            <aside class="callout note"><p><strong>Nothing is lost.</strong> <code>git stash
+            pop</code> in the terminal brings a put back file's changes back.</p></aside>
+
+            <h4 id="put-back-a-file-get">What you get <a class="anchor" href="#put-back-a-file-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>The files you kept, unchanged, still waiting to be saved to history.</li>
+              <li>The put back file's changes in <code>git stash list</code>.</li>
+              <li>An entry <em>Files · Put back</em> in <code>agents/decisions.md</code>, and a line
+              in the conversation's record.</li>
+            </ul>
+
+            <h4 id="put-back-a-file-wrong">If it goes wrong <a class="anchor" href="#put-back-a-file-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt>No <em>↩ Put back this file</em></dt><dd>Something was saved to history after
+              the turn. Use the file's <em>⟲ History</em> instead.</dd></div>
+              <div><dt>A file in a new folder</dt><dd>Git counts the folder whole, so put the whole
+              turn back from History.</dd></div>
+              <div><dt>It asks you to wait</dt><dd>An agent is still working in this folder. Put
+              back when its turn ends.</dd></div>
+              <div><dt><em>changed again since</em></dt><dd>The file changed after the turn, by you
+              or another turn. Read it before you put it back.</dd></div>
+              <div><dt>A lane's turn</dt><dd>A lane's checkout is kept or put away whole, so it
+              offers no file back.</dd></div>
+            </dl>
+
+            <h4 id="put-back-a-file-more">Read more <a class="anchor" href="#put-back-a-file-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#seeing-changes">Seeing what changed</a>: the change view, by
+              word and by line.</li>
+              <li><a href="docs.html#agents-files">What the agents changed</a>: every file the
+              agents wrote, newest first.</li>
+              <li><a href="docs.html#version-control">Version control</a>: putting back a turn, and
+              the folder as it was.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="ui-tests-after-changes">
+            <h3>Test your UI after every change <a class="anchor" href="#ui-tests-after-changes" aria-label="Link to “Test your UI after every change”">#</a></h3>
+            <p class="lede">At the end, your interface tests run after every turn that changes the
+            interface, and the conversation is asked to fix what they catch.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>Write this in a note, press <em>Arm…</em> on the strip above the paper, then
+              <em>Arm</em>. After each turn that changes <code>web/</code>, your tests run under
+              it.</p>
+              <pre><code>```trigger
+UI tests
+  when: a turn changes web/
+  run: command npx playwright test
+  then: ask claude fix it
+  mode: automatic
+```</code></pre>
+            </div>
+
+            <h4 id="ui-tests-after-changes-need">You need <a class="anchor" href="#ui-tests-after-changes-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>The desktop app, with agent mode on, and claude signed in.</li>
+              <li>A project whose interface tests run with <code>npx playwright test</code> in one
+              folder, such as <code>web</code>.</li>
+            </ul>
+
+            <h4 id="ui-tests-after-changes-steps">Steps <a class="anchor" href="#ui-tests-after-changes-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Write the trigger</strong>In a note, a fenced block of the language
+              <code>trigger</code>: a first line <code>UI tests</code>, then
+              <code>when: a turn changes web/**/*.tsx, web/**/*.css</code>, <code>run: command npx
+              playwright test</code>, <code>in: web</code>, <code>then: ask claude fix it</code>,
+              <code>mode: automatic</code>, <code>tries: 2</code> and <code>spend: $1.00</code>, each
+              on its own line, indented by two spaces. The reading view draws it as a card.</div></li>
+              <li><div><strong>Read the strip</strong>Above the paper it says <em>not armed on this
+              computer</em>: until you arm it, it only offers to run.</div></li>
+              <li><div><strong>Arm it</strong>Press <em>Arm…</em>. The dialog shows the command, its
+              folder, when it runs, the words it asks claude, its tries and its spend. Read them, then
+              press <em>Arm</em>.</div></li>
+              <li><div><strong>Ask for a change</strong>In the Agents pane, ask claude to change a
+              component. When the turn lands, its foot says <em>⚙ UI tests · ◌ running npx
+              playwright test</em>; open <em>What it printed</em> to watch it.</div></li>
+              <li><div><strong>Let it fix</strong>If a test fails, claude is asked <em>fix it</em> in
+              the same conversation, told what failed. After the second failure the foot says
+              <em>stopped asking claude after 2 tries</em>.</div></li>
+            </ol>
+            <aside class="callout note"><p><strong>Its own text, on this computer.</strong> Change one
+            character of the block and it runs nothing until you arm it again; a trigger written by
+            someone else only offers its command.</p></aside>
+
+            <h4 id="ui-tests-after-changes-get">What you get <a class="anchor" href="#ui-tests-after-changes-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>Each run under the turn that set it off, with what it printed.</li>
+              <li>Every run kept in <code>agents/triggers.md</code>.</li>
+              <li>A failed run as a ✕ in Activity's Inbox until you open it.</li>
+            </ul>
+
+            <h4 id="ui-tests-after-changes-wrong">If it goes wrong <a class="anchor" href="#ui-tests-after-changes-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt>It only offers to run</dt><dd>It is not armed here, or the turn changed a file
+              the command reads, such as <code>package.json</code>: press <em>▷ Run</em> to run it
+              once.</dd></div>
+              <div><dt>Nothing happens after a turn</dt><dd>The tool did not report writing a file
+              the trigger names, or agent mode is off.</dd></div>
+              <div><dt><em>changed since you armed it</em></dt><dd>The block changed. Press
+              <em>Arm again…</em> to read the change and arm it.</dd></div>
+            </dl>
+
+            <h4 id="ui-tests-after-changes-more">Read more <a class="anchor" href="#ui-tests-after-changes-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#triggers">Triggers</a>: every key, arming, and the limits.</li>
+              <li><a href="docs.html#routines">Routines</a>: questions asked on a schedule
+              instead.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="review-after-changes">
+            <h3>Review every change with a pattern <a class="anchor" href="#review-after-changes" aria-label="Link to “Review every change with a pattern”">#</a></h3>
+            <p class="lede">At the end, two tools review exactly the files each turn changed, on
+            their own, and every line they cite is checked against your change.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>Write this in <code>triggers/review.md</code>, press <em>Arm…</em> on the strip
+              above the paper, then <em>Arm</em>. After each turn that changes <code>src/</code>, the
+              review runs on what it changed.</p>
+              <pre><code>```trigger
+Review what changed
+  when: a turn changes src/
+  run: pattern patterns/review-my-changes.md
+  mode: automatic
+  spend: $1.00
+  time: 20m
+```</code></pre>
+            </div>
+
+            <h4 id="review-after-changes-need">You need <a class="anchor" href="#review-after-changes-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>The desktop app, with agent mode on, and claude and codex signed in. The browser
+              preview has no git, so it cannot review.</li>
+              <li>A folder git keeps, so there are changes to review.</li>
+            </ul>
+
+            <h4 id="review-after-changes-steps">Steps <a class="anchor" href="#review-after-changes-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Make the review pattern</strong>Choose <em>◇ Review my changes…</em>
+              in the palette. It makes <code>patterns/review-my-changes.md</code>, where claude
+              reviews and codex critiques the review, both read only. Its card opens; press
+              <em>Cancel</em>.</div></li>
+              <li><div><strong>Describe the trigger</strong>Choose <em>◇ Describe a trigger…</em> in
+              the palette, or in Routines' <em>Triggers</em> section. Say <code>when a turn changes
+              src/, run patterns/review-my-changes.md on what changed, automatically, spend $1.00,
+              time 20m</code> and press <em>Draft it</em>.</div></li>
+              <li><div><strong>Read the draft</strong>It is drawn as its card. A line mktext would
+              refuse is said by its number, and <em>Ask again</em> sends it back. Or write the block
+              above yourself.</div></li>
+              <li><div><strong>Save it</strong>Name it and press <em>Save</em>. The note is made in
+              <code>triggers/</code> and opens. The strip above the paper says <em>not armed on this
+              computer</em>.</div></li>
+              <li><div><strong>Arm it</strong>Press <em>Arm…</em>. The dialog shows both steps, each
+              tool and grant, and the run's bounds: the lesser of the pattern's and the trigger's
+              spend and time. Read them, then press <em>Arm</em>.</div></li>
+              <li><div><strong>Ask for a change</strong>Ask claude to change a file in
+              <code>src/</code>. When the turn lands, the review starts on its own. Its bar says
+              <em>Scope: what fired the trigger "Review what changed"</em> and how many
+              files.</div></li>
+            </ol>
+            <aside class="callout note"><p><strong>Armed whole.</strong> Arming keeps the pattern as
+            it is too. Edit a step and the strip says <em>changed since you armed it</em>: nothing
+            starts until you arm it again.</p></aside>
+
+            <h4 id="review-after-changes-get">What you get <a class="anchor" href="#review-after-changes-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>A run record in <code>agents/</code>, with each finding and whether its cited line
+              was seen in your change.</li>
+              <li>The paths it reviewed, in the record's <em>Scope</em> section.</li>
+              <li>Every run kept in <code>agents/triggers.md</code>.</li>
+            </ul>
+
+            <h4 id="review-after-changes-wrong">If it goes wrong <a class="anchor" href="#review-after-changes-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt>It offers <em>▷ Open the card of …</em></dt><dd>It is not armed here. Press it
+              to open the run's card on what fired it, and <em>Run</em> there.</dd></div>
+              <div><dt>Arming is refused</dt><dd>An automatic pattern needs a <code>time:</code>, a
+              spend of the same kind as the pattern's, and no step granted everything.</dd></div>
+              <div><dt>Nothing happens after a turn</dt><dd>The tool did not report writing a file
+              in <code>src/</code>, the pattern is still running, or agent mode is off.</dd></div>
+            </dl>
+
+            <h4 id="review-after-changes-more">Read more <a class="anchor" href="#review-after-changes-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#triggers">Triggers</a>: describing one, arming, and a
+              pattern on what fired it.</li>
+              <li><a href="docs.html#patterns">Patterns</a>: the review pattern's steps, gates and
+              scope.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="offline">
+            <h3>Work offline with a model on this computer <a class="anchor" href="#offline" aria-label="Link to “Work offline with a model on this computer”">#</a></h3>
+            <p class="lede">At the end, mktext's own agent answers about your notes from a model
+            running on your computer, with no key, no account and no network.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>Fetch a model, then press <em>Talking to</em>, the <em>this computer</em> chip and
+              <em>Find or install local models…</em>. Press <em>Add</em> beside Ollama, choose the
+              model, and ask <code>What did I decide about the move?</code></p>
+              <pre><code>ollama pull qwen2.5:7b</code></pre>
+            </div>
+
+            <h4 id="offline-need">You need <a class="anchor" href="#offline-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>The desktop app.</li>
+              <li>A model server on this computer: Ollama, LM Studio, llama.cpp or vLLM. The card
+              shows how to get Ollama if you have none.</li>
+              <li>For <code>qwen2.5:7b</code>, about 6 to 8 GB of graphics memory.</li>
+            </ul>
+
+            <h4 id="offline-steps">Steps <a class="anchor" href="#offline-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Open the page</strong>In the Agents pane, press <em>Talking to</em>,
+              then the <em>this computer</em> chip and <em>Find or install local models…</em>. On a
+              new installation, the first run's <em>Use a model on this computer</em> opens the same
+              page.</div></li>
+              <li><div><strong>Let it look</strong>It asks the four usual places: Ollama on 11434,
+              LM Studio on 1234, llama.cpp on 8080 and vLLM on 8000.</div></li>
+              <li><div><strong>Get a server, if none answered</strong>The card shows how to get Ollama
+              on your system. <em>▷ Put in terminal</em> types each command; you press Enter. Then
+              <code>ollama pull qwen2.5:7b</code>, and <em>Look again</em>.</div></li>
+              <li><div><strong>Add it</strong>Press <em>Add</em> on its card under <em>On this
+              computer</em>. It is added with no key, and its models are listed.</div></li>
+              <li><div><strong>Choose a model</strong>In the sheet, the server has a chip of its own,
+              each model <em>free</em>. Press one: the chip reads its name and the server's.</div></li>
+              <li><div><strong>Ask</strong>Ask about your notes. It searches and reads them as steps,
+              and the foot says the tokens and <em>no price</em>.</div></li>
+              <li><div><strong>Let it edit, carefully</strong>Choose ? Ask: each edit waits on a card
+              for <em>Allow</em> or <em>Decline</em>.</div></li>
+              <li><div><strong>Move to another model</strong>Between turns, type <code>/model</code>
+              and its name. The thread says <em>From here: … via …</em>, and the next question goes
+              there with the whole conversation.</div></li>
+            </ol>
+            <aside class="callout careful"><p><strong>Check where it runs.</strong> A model the
+            server sends to another computer says <em>⚠ runs elsewhere</em>, and your notes go there
+            with it.</p></aside>
+
+            <h4 id="offline-get">What you get <a class="anchor" href="#offline-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>Each conversation as a record in <code>agents/mktext/</code>, naming the server you
+              used.</li>
+              <li>A provider called Ollama, kept in mktext's settings outside your folder, with no
+              key.</li>
+              <li>The same model in a pattern's step or an agent: <code>tool: mktext</code>,
+              <code>provider: Ollama</code>, <code>model: qwen2.5:7b</code>.</li>
+            </ul>
+
+            <h4 id="offline-wrong">If it goes wrong <a class="anchor" href="#offline-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt>Your server is not found</dt><dd>Only the four usual ports are asked. Add one
+              elsewhere <em>By its address</em> under <em>With a key</em>.</dd></div>
+              <div><dt>It will not make a note</dt><dd>A model on this computer edits notes it has
+              read, but creates no file. Make the note yourself.</dd></div>
+              <div><dt>It forgets the start</dt><dd>Ollama gives a short window unless told. Start it
+              with <code>OLLAMA_CONTEXT_LENGTH=8192</code>.</dd></div>
+              <div><dt>It does little</dt><dd>A model that keeps getting tool calls wrong is told once
+              a turn, then refused. Try a bigger model.</dd></div>
+              <div><dt>A model elsewhere</dt><dd>The two are given different tools, so
+              <code>/model</code> refuses a move between a model on this computer and one
+              elsewhere. Start a new conversation on the other.</dd></div>
+              <div><dt><em>talk only</em></dt><dd>That model calls no tools, so it cannot read your
+              notes. Choose one that shows <code>tools</code>.</dd></div>
+              <div><dt>Not yet tried with Ollama itself</dt><dd>Finding, adding and talking were tried
+              against servers that answer as Ollama does, and only on Linux.</dd></div>
+            </dl>
+
+            <h4 id="offline-more">Read more <a class="anchor" href="#offline-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#local-models">Use a model on this computer</a>: what is looked
+              for, and every limit.</li>
+              <li><a href="docs.html#mktext-ask">mktext's own agent</a>: its tools, its cards and
+              moving between models.</li>
+              <li><a href="docs.html#models">Models and keys</a>: the sheet, the page and adding by
+              address.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="speak-here">
+            <h3>Speak your questions, written down on this computer <a class="anchor" href="#speak-here" aria-label="Link to “Speak your questions, written down on this computer”">#</a></h3>
+            <p class="lede">At the end, you talk to the agent's box and your words land there, written
+            down inside mktext, with no account, no key and nothing sent.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>In <em># Models and keys</em>, under <em>Dictation</em>, press <em>Download</em>
+              beside <em>Base</em>, then <em>Download it</em>. In the agent's box, hold
+              <kbd>Ctrl/⌘ Shift Space</kbd> and say "summarise what changed today", then let go.</p>
+            </div>
+
+            <h4 id="speak-here-need">You need <a class="anchor" href="#speak-here-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>The desktop app, with agent mode on. The browser preview downloads nothing.</li>
+              <li>A microphone, and 148 MB free for the <em>Base</em> model.</li>
+              <li>An Intel or AMD processor from 2013 or later (AVX2), or Apple silicon.</li>
+            </ul>
+
+            <h4 id="speak-here-steps">Steps <a class="anchor" href="#speak-here-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Open the page</strong>In the Agents pane, press <em>Talking to</em>,
+              then <em>Set models up…</em>. Scroll to <em>Dictation</em>: the <em>Built in</em> card
+              comes first.</div></li>
+              <li><div><strong>Download a model</strong>Press <em>Download</em> beside
+              <em>Base</em>. It says <em>148 MB from huggingface.co, kept in mktext's data.</em>
+              Press <em>Download it</em>; the bar fills, and <em>Stop</em> keeps nothing.</div></li>
+              <li><div><strong>See it in use</strong>Once it is there, its row says <em>In
+              use</em>. If a provider wrote your speech down before, press <em>Use</em>: the provider
+              is put away.</div></li>
+              <li><div><strong>Check the language</strong>Under the models, <em>Language</em> shows
+              your system's language. If you speak another, choose it; <em>Detect each time
+              (slower)</em> is there if you switch.</div></li>
+              <li><div><strong>Speak</strong>In the agent's box, press the microphone beside
+              <em>Ask</em>, or hold <kbd>Ctrl/⌘ Shift Space</kbd>. The strip says
+              <em>Listening</em>.</div></li>
+              <li><div><strong>Finish</strong>Press <em>Done</em>, or let the keys go. The strip
+              says <em>Writing it down on this computer…</em>, then the words land at the
+              caret.</div></li>
+              <li><div><strong>Read, then ask</strong>Change what you like, then press
+              <kbd>Enter</kbd>. Nothing is asked until you do.</div></li>
+            </ol>
+
+            <h4 id="speak-here-get">What you get <a class="anchor" href="#speak-here-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>The model's file in mktext's data, outside your folder, checked against a pinned
+              fingerprint before it was kept.</li>
+              <li>Dictation that works offline once the model is there.</li>
+              <li>No recording anywhere: it is held in memory, written down and dropped.</li>
+            </ul>
+
+            <h4 id="speak-here-wrong">If it goes wrong <a class="anchor" href="#speak-here-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt><em>The built-in base speech model is not on this computer</em></dt><dd>It was
+              removed. Download it again, or choose a provider. Nothing is sent to a provider in its
+              place.</dd></div>
+              <div><dt>The card says the processor lacks AVX2</dt><dd>Your processor is older than the
+              built-in model allows. Choose a provider under the card instead.</dd></div>
+              <div><dt>It takes long</dt><dd><em>Large v3 turbo</em> is slow without Apple silicon.
+              Press <em>Use</em> on <em>Base</em> or <em>Small</em>.</dd></div>
+              <div><dt>A word is wrong</dt><dd><em>Base</em> is quick and makes mistakes.
+              <em>Small</em> gets more words right.</dd></div>
+            </dl>
+
+            <h4 id="speak-here-more">Read more <a class="anchor" href="#speak-here-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#dictate">Dictate</a>: the key, the limits, and the providers'
+              way.</li>
+              <li><a href="docs.html#models">Models and keys</a>: the page the models are on.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="pick-up">
+            <h3>Pick up where you left off <a class="anchor" href="#pick-up" aria-label="Link to “Pick up where you left off”">#</a></h3>
+            <p class="lede">At the end, a stopped run and an old conversation are going again, a fork
+            tries another way, and a side question was answered without stopping anything.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>Open the folder after mktext closed mid-run, and press <em>Carry on…</em> on the status
+              line. While a conversation works, ask beside it, and it keeps working:</p>
+              <pre><code>/btw what does the --force flag do here?</code></pre>
+            </div>
+
+            <h4 id="pick-up-need">You need <a class="anchor" href="#pick-up-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>The desktop app, with the tool the conversation or run used.</li>
+              <li>For a fork: <code>claude</code> or <code>codex</code>, and a folder git keeps.</li>
+            </ul>
+
+            <h4 id="pick-up-steps">Steps <a class="anchor" href="#pick-up-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Carry on a stopped run</strong>Closing mktext stops a run. When you
+              open the folder again, the status line says where it stopped, with <em>Carry
+              on…</em>.</div></li>
+              <li><div><strong>Read the card, then carry on</strong>The run's record opens with
+              <em>Carry on "…"?</em>. Press <em>Carry on</em>: what passed stays passed.</div></li>
+              <li><div><strong>Find several</strong>Several stopped runs are counted, with <em>Show
+              in Activity</em>. Activity's Inbox lists each under <em>Stopped when mktext
+              closed</em>.</div></li>
+              <li><div><strong>Resume a conversation</strong>Right-click it under Agents and choose
+              <em>↩ Carry on</em>, or find it in the pane under <em>Pick up again</em>.</div></li>
+              <li><div><strong>Answer the grant question</strong>It carries on with the default
+              grant. If its record says it ran wider, you choose: <em>Resume at ⚠ Full</em> or
+              <em>Resume at the default</em>.</div></li>
+              <li><div><strong>Fork it</strong>Under the newest reply, press <em>⑂ Carry on from
+              here ▾</em> and choose <em>claude · its own fork</em>, then <em>Carry on</em>. The fork
+              knows everything the conversation did.</div></li>
+              <li><div><strong>Compare and keep</strong><em>⇆ Compare the two</em> shows what each
+              said and changed. <em>Keep claude's work…</em> commits the fork to its own branch;
+              <em>Put this attempt away</em> drops it.</div></li>
+              <li><div><strong>Ask beside it</strong>While a conversation works, type
+              <code>/btw</code> and your question. A new conversation answers at ◌ Read, and the
+              first keeps working.</div></li>
+            </ol>
+
+            <h4 id="pick-up-get">What you get <a class="anchor" href="#pick-up-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>The carried on run, in the same record, each step's conversation picked up.</li>
+              <li>A fork's record opening "Forked from …", with the first record unchanged.</li>
+              <li>A side question's record opening <em>Asked beside</em>, with a link back.</li>
+            </ul>
+
+            <h4 id="pick-up-wrong">If it goes wrong <a class="anchor" href="#pick-up-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt>Not offered to carry on</dt><dd>A run that started agents or kept a channel
+              cannot be carried on yet. It is said with "start it again" and <em>Open the
+              pattern</em>, where <em>▶ Run</em> starts it again.</dd></div>
+              <div><dt>Running elsewhere</dt><dd>In a synced folder, a run whose record changed in
+              the last 2 minutes may still run on another computer, and is not offered.</dd></div>
+              <div><dt>No fork offered</dt><dd>Forks are claude and codex, from the newest reply
+              only. From an earlier reply, or with cursor-agent, the turns are carried from the
+              record.</dd></div>
+              <div><dt>mktext's own agent will not resume</dt><dd>It resumes only on the computer
+              where it ran. Elsewhere, start a new conversation.</dd></div>
+              <div><dt><code>/btw</code> is refused</dt><dd>The conversation has no record yet. Wait
+              until the agent has said something.</dd></div>
+            </dl>
+
+            <h4 id="pick-up-more">Read more <a class="anchor" href="#pick-up-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#patterns">Patterns</a>: carrying on after a close.</li>
+              <li><a href="docs.html#agents-many">Several at once</a>: carrying on with another tool,
+              and forks.</li>
+              <li><a href="docs.html#agents-control">Staying in control</a>: side questions.</li>
+              <li><a href="docs.html#agents-record">What a turn leaves behind</a>: carrying on
+              later.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="ci">
+            <h3>Get a pull request from a pattern run in your CI <a class="anchor" href="#ci" aria-label="Link to “Get a pull request from a pattern run in your CI”">#</a></h3>
+            <p class="lede">At the end, a pattern runs on a GitHub runner with your claude, and its
+            work comes back as a pull request whose body is the run's record.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>From a checkout of mktext's repository, copy the recipe into yours. Then open Actions, choose <em>mktext
+              pattern</em> and name the note, such as <code>patterns/nightly.md</code>. The work comes
+              back as a pull request.</p>
+              <pre><code>mkdir -p ~/your-repo/.github/workflows
+cp docs/recipes/run-in-ci.yml ~/your-repo/.github/workflows/mktext.yml</code></pre>
+            </div>
+            <aside class="callout careful"><p><strong>Not yet run on GitHub.</strong> The recipe was
+            rehearsed on Linux with a stand-in for claude, and has never run on a GitHub runner. It
+            needs a release carrying <code>mktext-cli-linux-x64</code>, and while mktext's releases
+            are private, a token that can read them.</p></aside>
+
+            <h4 id="ci-need">You need <a class="anchor" href="#ci-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>A GitHub repository holding the pattern, committed.</li>
+              <li>claude's sign-in as a secret: <code>CLAUDE_CODE_OAUTH_TOKEN</code> from
+              <code>claude setup-token</code> for your plan, or <code>ANTHROPIC_API_KEY</code>.</li>
+              <li>While releases are private, <code>MKTEXT_RELEASE_TOKEN</code>.</li>
+            </ul>
+
+            <h4 id="ci-steps">Steps <a class="anchor" href="#ci-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Run it once yourself</strong>From the window, or with
+              <code>mktext run --pattern patterns/nightly.md --folder .</code>, so you know what it
+              does. Installed, type <code>mktext-cli</code> for <code>mktext</code>: see
+              <a href="docs.html#install">Install</a>.</div></li>
+              <li><div><strong>Rehearse it</strong>In mktext's repository, run
+              <code>scripts/rehearse-ci-run.sh patterns/nightly.md --repository ~/your-repo</code>.
+              It says the push and the pull request it would make, and pushes nothing.</div></li>
+              <li><div><strong>Add the recipe</strong>Copy <code>docs/recipes/run-in-ci.yml</code> to
+              <code>.github/workflows/mktext.yml</code> in your repository.</div></li>
+              <li><div><strong>Add the secrets</strong>claude's sign-in, and the release token while
+              releases are private.</div></li>
+              <li><div><strong>Let it open pull requests</strong>In Settings, Actions, General, allow
+              GitHub Actions to create pull requests.</div></li>
+              <li><div><strong>Start it</strong>Open Actions, choose <em>mktext pattern</em>, name
+              the note and run it. Or uncomment its schedule.</div></li>
+              <li><div><strong>Review the pull request</strong>Its title is the run's last line, its
+              body the record. An unverified run opens as a draft.</div></li>
+            </ol>
+
+            <h4 id="ci-get">What you get <a class="anchor" href="#ci-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>A branch <code>mktext/&lt;run&gt;</code> holding the work and the run's
+              record.</li>
+              <li>A pull request to read and merge, with the steps, what each took, the gates and the
+              account.</li>
+              <li>No server of mktext's: the work comes back through git.</li>
+            </ul>
+
+            <h4 id="ci-wrong">If it goes wrong <a class="anchor" href="#ci-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt>A step is refused before it runs</dt><dd>Nobody is at the window: a step that
+              asks before each change, and a <code>reader</code> gate, are refused. Change them
+              first.</dd></div>
+              <div><dt>Its pull request starts no checks</dt><dd>GitHub runs no workflow for a pull
+              request its own token opened. Push to the branch, or use a token of your own.</dd></div>
+              <div><dt>A replaced release</dt><dd>Only a pin stops one. Set
+              <code>MKTEXT_CLI_SHA256</code> to the checksum you checked once.</dd></div>
+              <div><dt>A stranger's pull request</dt><dd>Never start the run on a fork's pull
+              request or with <code>pull_request_target</code>: the step holds claude's sign-in and
+              lets it do anything.</dd></div>
+            </dl>
+
+            <h4 id="ci-more">Read more <a class="anchor" href="#ci-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#run-in-ci">A run in your CI</a>: the recipe, its tokens and its
+              limits.</li>
+              <li><a href="docs.html#patterns">Patterns</a>: running a pattern from a terminal.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="routine-away">
+            <h3>Keep work running while you are away <a class="anchor" href="#routine-away" aria-label="Link to “Keep work running while you are away”">#</a></h3>
+            <p class="lede">At the end, a question is asked for you on a schedule, with mktext
+            closed, until its goal is reached or a limit says stop.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>In Routines, press <em>+ New routine</em> and ask <code>Tick off what was merged
+              yesterday in Release checklist</code>, every weekday at 09:00. Save it, then turn on
+              <em>Keep routines running when mktext is closed</em>.</p>
+            </div>
+
+            <h4 id="routine-away-need">You need <a class="anchor" href="#routine-away-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>mktext from the <code>.deb</code>, <code>.rpm</code>, <code>.dmg</code>,
+              <code>.msi</code> or setup <code>.exe</code>, which carry <code>mktext-cli</code>
+              beside the app, or the AppImage from the install script, which puts
+              <code>mktext-cli</code> beside it. The portable Windows file is not offered the
+              switch.</li>
+              <li>A tool, signed in, and a machine that is on and signed in when it is due.</li>
+            </ul>
+
+            <h4 id="routine-away-steps">Steps <a class="anchor" href="#routine-away-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Open Routines</strong><kbd>Ctrl/⌘ Shift O</kbd>, or the
+              palette.</div></li>
+              <li><div><strong>Start one</strong>Press a card under <em>Try one</em>,
+              <em>◇ Starting points…</em>, or <em>✎ Describe one…</em> to have your tool draft it.
+              <em>+ New routine</em> starts from blank.</div></li>
+              <li><div><strong>Say what and when</strong>A name and what to ask, then when: every
+              hour, day, weekday or week, after each Sync, or <em>Custom (cron)</em>. Then the tool,
+              writing or building, and what it may do.</div></li>
+              <li><div><strong>Say when it is done</strong>A goal: every task box under a heading
+              ticked, or a command that succeeds. Then limits: runs, money or tokens, and a last
+              day.</div></li>
+              <li><div><strong>Save it, and try it</strong>Press <em>Save routine</em>, then
+              <em>Run now</em> once to see what it does.</div></li>
+              <li><div><strong>Keep it running</strong>In <em>While mktext is closed…</em>, turn on
+              <em>Keep routines running when mktext is closed</em>. Your system's scheduler runs
+              this folder's due routines every fifteen minutes.</div></li>
+              <li><div><strong>Come back</strong>The Routines pane lists what ran since you last
+              looked. Each run is a conversation, and why a routine ended is said.</div></li>
+            </ol>
+            <aside class="callout note"><p><strong>Your scheduler, not a service.</strong> The
+            switch adds one entry to the Task Scheduler, a systemd timer, your crontab or launchd.
+            Off removes that entry and nothing else.</p></aside>
+
+            <h4 id="routine-away-get">What you get <a class="anchor" href="#routine-away-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>The routine in <code>.mktext-routines</code>, a plain text file in your folder.</li>
+              <li>Each run's conversation under <code>agents/</code>, and <em>the note it
+              keeps</em> brought up to date, if you chose one.</li>
+              <li>A goal checked by mktext after every run, never taken on the agent's word.</li>
+            </ul>
+
+            <h4 id="routine-away-wrong">If it goes wrong <a class="anchor" href="#routine-away-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt>No switch</dt><dd>The command is not beside this app. The pane shows the line
+              to add to your scheduler yourself.</dd></div>
+              <div><dt>It stopped</dt><dd>Three failed runs in a row stop a routine, as does a limit.
+              The pane says why until you run it again.</dd></div>
+              <div><dt>A branch of its own</dt><dd>A routine that works on a branch runs from the
+              window only.</dd></div>
+              <div><dt>A locked keychain</dt><dd>A routine on mktext's own agent fails the run when
+              your keychain is locked.</dd></div>
+            </dl>
+
+            <h4 id="routine-away-more">Read more <a class="anchor" href="#routine-away-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#routines">Routines</a>: goals, limits, cron, and running a
+              pattern.</li>
+              <li><a href="docs.html#agents-attention">What wants you</a>: what finished while you
+              were away.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="vs-code-workspace">
+            <h3>Open your VS Code workspace and keep an agent in each project <a class="anchor" href="#vs-code-workspace" aria-label="Link to “Open your VS Code workspace and keep an agent in each project”">#</a></h3>
+            <p class="lede">At the end, your <code>.code-workspace</code> is open as VS Code shows
+            it, each project has a conversation of its own, and one key shows what waits in every
+            one.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>On the folder button's menu, choose <em>Open Workspace from File…</em> and pick
+              <code>shop.code-workspace</code>. Press a note in <code>api</code>, then ask in the
+              Agents box:</p>
+              <pre><code>Why does the order total round down?</code></pre>
+              <p>The box says <em>in api</em>: the agent works there.</p>
+            </div>
+
+            <h4 id="vs-code-workspace-need">You need <a class="anchor" href="#vs-code-workspace-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>The desktop app. The browser preview has no folder picker and no second
+              window.</li>
+              <li>A <code>.code-workspace</code> file, or two folders to put side by side.</li>
+              <li>A tool signed in, such as <code>claude</code> or <code>codex</code>, for the
+              conversations.</li>
+            </ul>
+
+            <h4 id="vs-code-workspace-steps">Steps <a class="anchor" href="#vs-code-workspace-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Open the workspace</strong><em>Open Workspace from File…</em> on the
+              folder button's menu, <em>◈ Open workspace from file…</em> in the palette, or
+              <code>mktext shop.code-workspace</code> in a terminal. The title bar says <em>shop
+              (Workspace)</em>, and each folder is a row, folded. Opening writes nothing.</div></li>
+              <li><div><strong>Add a folder</strong><em>Add Folder to Workspace…</em> on the same
+              menu. In a saved workspace it is written into the file's <code>folders</code> at once,
+              and nothing else of the file changes. From a window on one folder it makes an
+              <em>Untitled (Workspace)</em>, and closing the window asks <em>Save this workspace as a
+              file?</em>.</div></li>
+              <li><div><strong>Remove or reorder one</strong>Right-click a folder's row and choose
+              <em>Remove from workspace</em>: the folder stays on disk exactly as it is. Drag a row
+              onto another, and confirm, to move it.</div></li>
+              <li><div><strong>Go into a project</strong>Press a note in <code>api</code>. That is
+              the folder you are in, with its own <a href="#ideas-record">record</a>, labels,
+              routines and git status.</div></li>
+              <li><div><strong>Ask there</strong>Press <kbd>Ctrl/⌘ G</kbd> to turn agent mode on and
+              open the Agents pane. Ask, and the box says <em>in api</em>. The conversation belongs
+              to <code>api</code>: the agent works there, and its record is written there, whichever
+              folder you are in when it lands.</div></li>
+              <li><div><strong>Keep one in each</strong>Press a note in <code>web</code>, choose
+              <em>◈ New conversation</em> in the palette, and ask. Now each project has an agent of
+              its own, and Activity's Inbox groups what waits by folder.</div></li>
+              <li><div><strong>Give a project its own window</strong>Press <kbd>Ctrl/⌘ Alt O</kbd>
+              and choose another folder. It opens in a window of its own, in the same mktext, and
+              nothing here stops.</div></li>
+              <li><div><strong>See what waits elsewhere</strong>The title bar's chip says <code>● 1
+              in other windows</code> when an agent there waits for you. Press <kbd>Ctrl/⌘ Shift
+              J</kbd>: the Folders sheet lists every open folder, the longest wait selected. Press
+              <kbd>Enter</kbd> to go there.</div></li>
+              <li><div><strong>Come back later</strong><em>Open Recent…</em> on the folder button's
+              menu, or <em>Open recent</em> in the palette, lists the folders and workspaces you
+              opened, newest first. The Folders sheet's <em>Recent</em> says what a closed folder's
+              record still waits on.</div></li>
+            </ol>
+
+            <h4 id="vs-code-workspace-get">What you get <a class="anchor" href="#vs-code-workspace-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>Your <code>.code-workspace</code>, with only its <code>folders</code> changed by
+              what you added, removed or moved. Comments and <code>settings</code> stay as they
+              were.</li>
+              <li>In each project, its own record under <code>agents/</code>: the conversations that
+              worked there, and nothing of the others.</li>
+              <li>Nothing written by the chip or the Folders sheet. They are what the windows tell
+              each other while mktext is open.</li>
+            </ul>
+
+            <h4 id="vs-code-workspace-wrong">If it goes wrong <a class="anchor" href="#vs-code-workspace-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt>A folder says <em>not found</em></dt><dd>It keeps its row, with
+              <em>Locate…</em> and <em>Remove from workspace</em>. Nothing is made where it
+              was.</dd></div>
+              <div><dt>A folder is refused</dt><dd>It is inside another folder of the workspace, or
+              open in another window. One note under two folders would be two autosaves over one
+              file.</dd></div>
+              <div><dt>A change to the file is refused</dt><dd>The file changed on disk since it was
+              read, from another editor, a sync or <code>git pull</code>. Its folders are read again:
+              make the change again.</dd></div>
+              <div><dt>The other window does not come forward</dt><dd>Some desktops, Wayland's
+              especially, mark the window instead of raising it.</dd></div>
+              <div><dt>A link into another project does nothing</dt><dd>Links between folders are not
+              followed or repointed. Links within a folder are.</dd></div>
+            </dl>
+
+            <h4 id="vs-code-workspace-more">Read more <a class="anchor" href="#vs-code-workspace-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#workspaces">Several folders in one window</a>: what is read
+              from the file, and what is written.</li>
+              <li><a href="docs.html#windows">Windows</a>: a window per folder, and opening from a
+              terminal.</li>
+              <li><a href="docs.html#folders-sheet">The Folders sheet</a>: its keys, filters and
+              Recent.</li>
+              <li><a href="docs.html#agents-attention">What wants you</a>: the Inbox, and
+              notifications that name the folder.</li>
+            </ul>
+          </section>
+
+          <section class="topic task" id="compare-shapes">
+            <h3>Find out which works best: one agent, a pattern or a team <a class="anchor" href="#compare-shapes" aria-label="Link to “Find out which works best: one agent, a pattern or a team”">#</a></h3>
+            <p class="lede">At the end, a note sets the same tasks done three ways side by side:
+            what each scored, and what each spent in tokens, money and time.</p>
+            <div class="example">
+              <p>For example</p>
+              <p>Run one suite as one agent, a pattern and a team, in a terminal. The scores, tokens,
+              money and time land side by side in a note under <code>bench/</code>.</p>
+              <pre><code>mktext bench --suite bench/suites/mktext --tool claude --model haiku --into ~/notes</code></pre>
+            </div>
+
+            <h4 id="compare-shapes-need">You need <a class="anchor" href="#compare-shapes-need" aria-label="Link to “You need”">#</a></h4>
+            <ul>
+              <li>A terminal and mktext's command, <code>mktext-cli</code>, which every installer
+              but the portable Windows file carries (<a href="docs.html#install">Install</a>). There
+              is no benchmark in the window yet.</li>
+              <li>A tool, signed in, such as <code>claude</code>.</li>
+              <li>A suite: mktext's repository ships <code>bench/suites/mktext</code>, three small
+              offline tasks.</li>
+            </ul>
+
+            <h4 id="compare-shapes-steps">Steps <a class="anchor" href="#compare-shapes-steps" aria-label="Link to “Steps”">#</a></h4>
+            <ol class="steps">
+              <li><div><strong>Read the suite</strong>Your tool and each task's check act with your
+              rights, so read a suite before you run it.</div></li>
+              <li><div><strong>Run it</strong>In mktext's repository:
+              <code>mktext bench --suite bench/suites/mktext --tool claude --model haiku --into
+              ~/notes</code>.</div></li>
+              <li><div><strong>Watch it</strong>Each run says its task, its shape and each step as
+              it goes, then its score.</div></li>
+              <li><div><strong>Read the note</strong>Open <code>bench/</code> in your notes: one row
+              a run, the shapes side by side, and why each run not verified came out as it
+              did.</div></li>
+              <li><div><strong>Run it again</strong>Add <code>--tries 3</code>, since one try shows
+              what happened once. Or name another model to compare.</div></li>
+            </ol>
+
+            <h4 id="compare-shapes-get">What you get <a class="anchor" href="#compare-shapes-get" aria-label="Link to “What you get”">#</a></h4>
+            <ul>
+              <li>A note under <code>bench/</code>: runs, checks passed, verified, tokens, money and
+              time for each shape.</li>
+              <li>Nothing else in your notes changes: each run works in a temporary copy, removed
+              after. Your tool may keep its own record of each copy, as claude does in
+              <code>~/.claude/projects</code>.</li>
+            </ul>
+
+            <h4 id="compare-shapes-wrong">If it goes wrong <a class="anchor" href="#compare-shapes-wrong" aria-label="Link to “If it goes wrong”">#</a></h4>
+            <dl class="limits">
+              <div><dt><em>changed the check</em></dt><dd>A pass counts only where the check passes
+              again on a fresh copy holding just what the task lets it write.</dd></div>
+              <div><dt>A step is refused</dt><dd>A benchmark runs with nobody at the window: no step
+              that asks, no <code>reader</code> gate, no step granted everything without
+              <code>--full</code>.</dd></div>
+              <div><dt>A spend is required</dt><dd>With <code>--tool mktext</code>, give a spend in
+              tokens with <code>--spend</code>.</dd></div>
+              <div><dt>A copy left behind</dt><dd>A forced kill leaves its temporary folder, and so
+              does <kbd>Ctrl C</kbd> on Windows.</dd></div>
+            </dl>
+
+            <h4 id="compare-shapes-more">Read more <a class="anchor" href="#compare-shapes-more" aria-label="Link to “Read more”">#</a></h4>
+            <ul>
+              <li><a href="docs.html#bench">Benchmarks</a>: the score, what is held, and writing your
+              own suite.</li>
+              <li><a href="docs.html#teams">Teams</a> and <a href="docs.html#patterns">Patterns</a>:
+              the shapes being compared.</li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- ================================================================== Coming from -->
+        <section id="coming-from">
+          <div class="group-head">
+            <h2>Coming from another tool</h2>
+            <p>What your tool calls a thing, what mktext calls it, and what carries over. mktext
+            drives <code>claude</code>, <code>codex</code> and <code>cursor-agent</code> as they
+            are.</p>
+          </div>
+
+          <section class="topic from" id="from-claude-code">
+            <h3>Coming from Claude Code <a class="anchor" href="#from-claude-code" aria-label="Link to “Coming from Claude Code”">#</a></h3>
+            <p class="lede">Your <code>claude</code> stays as it is: mktext runs it headless, on your
+            own plan and sign-in, and keeps what it does as notes.</p>
+
+            <h4 id="from-claude-code-names">What it is called here <a class="anchor" href="#from-claude-code-names" aria-label="Link to “What it is called here”">#</a></h4>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>In Claude Code</th><th>In mktext</th><th>Where</th></tr></thead>
+                <tbody>
+                  <tr><td>A session</td><td>A conversation, kept as a note</td><td>The Agents pane, <kbd>Ctrl/⌘ G</kbd>; <code>agents/claude/</code></td></tr>
+                  <tr><td>Resuming a session</td><td><em>↩ Carry on</em>, <em>Pick up again</em></td><td>A conversation's menu; the pane</td></tr>
+                  <tr><td><code>--fork-session</code></td><td><em>claude · its own fork</em></td><td><em>⑂ Carry on from here ▾</em>, under the newest reply</td></tr>
+                  <tr><td>Plan mode</td><td>◌ Read, and the plan card</td><td>The grant chooser</td></tr>
+                  <tr><td>The default mode, asking</td><td>? Ask</td><td>The grant chooser</td></tr>
+                  <tr><td><code>acceptEdits</code></td><td>✎ Edit</td><td>The grant chooser</td></tr>
+                  <tr><td><code>bypassPermissions</code></td><td>⚠ Full</td><td>The grant chooser, after a confirmation</td></tr>
+                  <tr><td>Skills and commands</td><td>The <code>/</code> list</td><td>The question box</td></tr>
+                  <tr><td>MCP servers</td><td>Shelf, Yours and Health</td><td>The MCP pane, <kbd>Ctrl/⌘ M</kbd></td></tr>
+                  <tr><td>Subagents</td><td>A lane under the call that started it</td><td>The turn's steps</td></tr>
+                  <tr><td>What a turn cost</td><td>The turn's foot; cost per tool</td><td>The pane; Activity, <kbd>Ctrl/⌘ J</kbd></td></tr>
+                  <tr><td><code>/voice</code></td><td><a href="docs.html#dictate">Dictate</a>, built in: written down on this computer, nothing sent</td><td>The microphone beside <em>Ask</em>; hold <kbd>Ctrl/⌘ Shift Space</kbd></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 id="from-claude-code-carries">What carries over <a class="anchor" href="#from-claude-code-carries" aria-label="Link to “What carries over”">#</a></h4>
+            <ul>
+              <li><strong>Your <code>claude</code>.</strong> mktext finds it, runs it, and passes each
+              grant as its own <code>--permission-mode</code>. Your sign-in and plan are its
+              own.</li>
+              <li><strong><code>CLAUDE.md</code> and <code>.claude/</code>.</strong> claude reads
+              them as it always does. The <em>✳ Agent setup</em> label gathers them in the
+              rail.</li>
+              <li><strong>Your skills.</strong> Your folder's and your own are in the
+              <code>/</code> list. One only claude reads gets a press to move it to
+              <code>.agents/skills</code>, where codex and cursor-agent read it too.</li>
+              <li><strong>Your MCP servers.</strong> The MCP pane reads claude's own list, and any
+              change is claude's own command, shown before you press.</li>
+              <li><strong>Your settings.</strong> mktext writes none of them. Your settings can
+              still refuse something a grant allows, and the conversation says so.</li>
+            </ul>
+
+            <h4 id="from-claude-code-adds">What mktext adds <a class="anchor" href="#from-claude-code-adds" aria-label="Link to “What mktext adds”">#</a></h4>
+            <ul>
+              <li>Every conversation and verdict as a Markdown note, searchable with
+              <code>in:records</code>.</li>
+              <li>Patterns that hand claude's plan to codex and claude's review back, each step
+              gated.</li>
+              <li>A turn's code read by line, and one file put back through git's stash.</li>
+              <li>The same question to every tool, and the answers side by side.</li>
+              <li>Your record offered back to claude as an MCP server that only reads, with
+              <code>check_pattern</code> and <code>check_trigger</code> to check a pattern or a
+              trigger before claude writes it.</li>
+            </ul>
+
+            <h4 id="from-claude-code-not">What mktext does not do <a class="anchor" href="#from-claude-code-not" aria-label="Link to “What mktext does not do”">#</a></h4>
+            <dl class="limits">
+              <div><dt>Cloud tasks</dt><dd>No account and no server. <a href="#ci">A pattern in your
+              own CI</a> runs claude on your runner instead.</dd></div>
+              <div><dt>Accepting hunks</dt><dd>Nothing is accepted by hunk. You approve, put back or
+              keep: see <a href="#ideas-put-back">Put back, and Keep</a>.</dd></div>
+              <div><dt>A price list</dt><dd>Money is what claude reports. On a plan, that figure is
+              not what you pay.</dd></div>
+              <div><dt>Telemetry</dt><dd>mktext measures nothing about how you use it.</dd></div>
+            </dl>
+          </section>
+
+          <section class="topic from" id="from-cursor">
+            <h3>Coming from Cursor <a class="anchor" href="#from-cursor" aria-label="Link to “Coming from Cursor”">#</a></h3>
+            <p class="lede">Cursor's agent comes with you as <code>cursor-agent</code>, its command-line
+            tool, which mktext drives in the Agents pane.</p>
+
+            <h4 id="from-cursor-names">What it is called here <a class="anchor" href="#from-cursor-names" aria-label="Link to “What it is called here”">#</a></h4>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>In Cursor</th><th>In mktext</th><th>Where</th></tr></thead>
+                <tbody>
+                  <tr><td>AI chat</td><td>A <code>cursor-agent</code> conversation, kept as a note</td><td>The Agents pane, <kbd>Ctrl/⌘ G</kbd>; <code>agents/</code></td></tr>
+                  <tr><td>Plan mode</td><td>◌ Read</td><td>The grant chooser</td></tr>
+                  <tr><td>Running commands without asking (<code>--force</code>)</td><td>⚠ Full</td><td>The grant chooser, after a confirmation</td></tr>
+                  <tr><td>Accepting a change</td><td><em>Approve</em>, <em>↩ Put back</em>, <em>↩ Put back this file</em></td><td>The card under a note; a turn's code</td></tr>
+                  <tr><td><code>.cursor/mcp.json</code></td><td>Its lines, for you to write</td><td>The MCP pane, <kbd>Ctrl/⌘ M</kbd></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 id="from-cursor-carries">What carries over <a class="anchor" href="#from-cursor-carries" aria-label="Link to “What carries over”">#</a></h4>
+            <ul>
+              <li><strong>Your <code>cursor-agent</code> and its sign-in.</strong> mktext passes each
+              grant as its own flags: <code>--mode plan</code> to read, <code>--force</code> for
+              Full. Cursor's documentation now leads to Grok Build, but Cursor's installer still
+              installs <code>cursor-agent</code>, and mktext was checked against its 2026.11.22
+              release on 30 November 2026.</li>
+              <li><strong><code>.cursor/</code>.</strong> cursor-agent reads it itself; the
+              <em>✳ Agent setup</em> label gathers it in the rail.</li>
+              <li><strong>Skills in <code>.agents/skills</code>.</strong> cursor-agent reads them, in
+              your folder and your home.</li>
+              <li><strong>Your MCP servers.</strong> <em>Health</em> shows them beside the other
+              tools'. cursor-agent has no add command, so you write its file and ask again.</li>
+              <li><strong>Your <code>.code-workspace</code>.</strong> Cursor and VS Code keep several
+              folders in one window with it; mktext opens the same file, each folder a row, and a
+              folder added or removed is written back into its <code>folders</code> alone. See
+              <a href="docs.html#workspaces">Several folders in one window</a>.</li>
+            </ul>
+
+            <h4 id="from-cursor-adds">What mktext adds <a class="anchor" href="#from-cursor-adds" aria-label="Link to “What mktext adds”">#</a></h4>
+            <ul>
+              <li>Your notes beside the code, as Markdown files, with the agents' record among
+              them.</li>
+              <li>Patterns that put cursor-agent beside claude and codex, each step with its own
+              grant and gates.</li>
+              <li>Any reply carried on with another tool, in a checkout of its own.</li>
+              <li>What waits for you, known from the ask itself, with a notification.</li>
+            </ul>
+
+            <h4 id="from-cursor-not">What mktext does not do <a class="anchor" href="#from-cursor-not" aria-label="Link to “What mktext does not do”">#</a></h4>
+            <dl class="limits">
+              <div><dt>Tab completion and go to definition</dt><dd>mktext opens code in the paper and
+              edits it, and the agent is the completion. A language server may come after the
+              plugin host.</dd></div>
+              <div><dt>Accepting hunks</dt><dd>Nothing is accepted by hunk: you approve, put back or
+              keep. Git is the undo.</dd></div>
+              <div><dt>Forks of a cursor-agent conversation</dt><dd>cursor-agent cannot fork its
+              session. Carrying on from a reply works, from the record.</dd></div>
+              <div><dt>Grok Build's <code>grok</code></dt><dd>It is a program of its own, with other
+              flags than <code>cursor-agent</code>, and mktext does not drive it yet. mktext runs
+              <code>cursor-agent</code>: if <code>cursor-agent --version</code> prints a line starting
+              with <code>grok</code>, your Cursor CLI has switched to Grok Build. Grok Build's
+              documentation gives <code>cursor-agent update --channel cursor</code> as the way back,
+              not yet tried with mktext.</dd></div>
+              <div><dt>Voice chat</dt><dd>Cursor's voice chat is a spoken call on Grok Voice. In
+              mktext no agent talks back out loud. You can speak your question into the agent's box,
+              written down on this computer by the built-in model:
+              <a href="docs.html#dictate">Dictate</a>.</dd></div>
+              <div><dt>Steering from your phone</dt><dd>Cursor's iOS app follows and answers your
+              local agents. In mktext, following or answering a run from your phone comes after 1.0,
+              in a 1.x release.</dd></div>
+              <div><dt>Cloud agents, <code>/autopilot</code>, a price list, telemetry</dt><dd>None of them: no
+              account, no server, money only where a tool reports it, and nothing measured about you.
+              Work that goes on while you are away runs <a href="docs.html#run-in-ci">in your own
+              CI</a>.</dd></div>
+            </dl>
+          </section>
+
+          <section class="topic from" id="from-codex">
+            <h3>Coming from Codex <a class="anchor" href="#from-codex" aria-label="Link to “Coming from Codex”">#</a></h3>
+            <p class="lede">Your <code>codex</code> stays as it is: mktext runs <code>codex
+            exec</code> on your sign-in, passes each grant as its sandbox, and keeps the turns as
+            notes.</p>
+
+            <h4 id="from-codex-names">What it is called here <a class="anchor" href="#from-codex-names" aria-label="Link to “What it is called here”">#</a></h4>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>In Codex</th><th>In mktext</th><th>Where</th></tr></thead>
+                <tbody>
+                  <tr><td>A session</td><td>A conversation, kept as a note</td><td>The Agents pane, <kbd>Ctrl/⌘ G</kbd>; <code>agents/codex/</code></td></tr>
+                  <tr><td><code>codex exec resume</code></td><td><em>↩ Carry on</em>, <em>Pick up again</em></td><td>A conversation's menu; the pane</td></tr>
+                  <tr><td><code>codex exec fork</code></td><td><em>codex · its own fork</em></td><td><em>⑂ Carry on from here ▾</em>, under the newest reply</td></tr>
+                  <tr><td><code>--sandbox read-only</code></td><td>◌ Read</td><td>The grant chooser</td></tr>
+                  <tr><td><code>--sandbox workspace-write</code></td><td>✎ Edit</td><td>The grant chooser</td></tr>
+                  <tr><td><code>--sandbox danger-full-access</code></td><td>⚠ Full</td><td>The grant chooser, after a confirmation</td></tr>
+                  <tr><td>A skill, run as <code>$name</code></td><td>The <code>/</code> list, which opens on <code>$</code> too</td><td>The question box</td></tr>
+                  <tr><td>Cloud tasks</td><td>A pattern in your own CI</td><td><a href="#ci">This guide</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 id="from-codex-carries">What carries over <a class="anchor" href="#from-codex-carries" aria-label="Link to “What carries over”">#</a></h4>
+            <ul>
+              <li><strong>Your <code>codex</code> and its sign-in.</strong> mktext runs it headless,
+              your question on its input, never on a command line.</li>
+              <li><strong><code>AGENTS.md</code>.</strong> codex reads it itself. The <em>✳ Agent
+              setup</em> label gathers it, and <code>.codex/</code>, in the rail.</li>
+              <li><strong>Skills in <code>.agents/skills</code>.</strong> codex reads them as it always
+              does, in your folder and your home.</li>
+              <li><strong>Your MCP servers.</strong> The MCP pane reads codex's list, and any change
+              is codex's own command, shown first.</li>
+            </ul>
+
+            <h4 id="from-codex-adds">What mktext adds <a class="anchor" href="#from-codex-adds" aria-label="Link to “What mktext adds”">#</a></h4>
+            <ul>
+              <li>Patterns where codex builds and a tool from another maker reviews, each step
+              gated.</li>
+              <li>Review my changes, where codex critiques claude's review of your change.</li>
+              <li>A turn's code read by line, and one file put back through git's stash.</li>
+              <li>Your notes and the record beside the code, as ordinary Markdown files.</li>
+            </ul>
+
+            <h4 id="from-codex-not">What mktext does not do <a class="anchor" href="#from-codex-not" aria-label="Link to “What mktext does not do”">#</a></h4>
+            <dl class="limits">
+              <div><dt>Cloud tasks</dt><dd>No account and no server. The CI recipe runs claude, not
+              codex, so another tool means changing the recipe.</dd></div>
+              <div><dt>? Ask for codex</dt><dd>Not offered. Choose ◌ Read or ✎ Edit.</dd></div>
+              <div><dt>A price</dt><dd>codex reports no money, so mktext shows none. Tokens are
+              counted.</dd></div>
+              <div><dt>Accepting hunks, telemetry</dt><dd>Neither: you approve, put back or keep, and
+              nothing is measured about you.</dd></div>
+            </dl>
+          </section>
+
+          <section class="topic from" id="from-herdr">
+            <h3>Coming from herdr <a class="anchor" href="#from-herdr" aria-label="Link to “Coming from herdr”">#</a></h3>
+            <p class="lede">The practice stays: the screen only watches, each session is a file, and
+            you are told when an agent waits for you.</p>
+
+            <h4 id="from-herdr-names">What it is called here <a class="anchor" href="#from-herdr-names" aria-label="Link to “What it is called here”">#</a></h4>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>In herdr</th><th>In mktext</th><th>Where</th></tr></thead>
+                <tbody>
+                  <tr><td>Seeing an agent is blocked</td><td>● waiting for you, known from the ask itself</td><td>Every row and tab; Activity's Inbox, <kbd>Ctrl/⌘ J</kbd></td></tr>
+                  <tr><td>A session file</td><td>The record, one Markdown note a conversation</td><td><code>agents/</code></td></tr>
+                  <tr><td>Several projects, an agent in each</td><td>A window per folder, all in one mktext; opening another stops nothing</td><td><kbd>Ctrl/⌘ Alt O</kbd>, or <code>mktext ~/code/api</code></td></tr>
+                  <tr><td>The <code>prefix g</code> list</td><td>The Folders sheet: every open folder, waiting first, the longest wait already selected</td><td><kbd>Ctrl/⌘ Shift J</kbd>, then <kbd>Enter</kbd></td></tr>
+                  <tr><td>Seeing that another project waits</td><td>The chip beside the folder's name: <code>● 1 in other windows</code></td><td>The title bar; press it for the sheet</td></tr>
+                  <tr><td>Being told an agent waits</td><td>A notification naming the folder, never its path: "claude is waiting for you in api"</td><td>Your system's notifications, while that window is behind</td></tr>
+                  <tr><td>A run that goes on with its window shut</td><td>Not in 1.0: <em>Carry on…</em> when you open the folder</td><td>The status line; the Inbox</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 id="from-herdr-carries">What carries over <a class="anchor" href="#from-herdr-carries" aria-label="Link to “What carries over”">#</a></h4>
+            <ul>
+              <li><strong>Your agent tools,</strong> if they are <code>claude</code>,
+              <code>codex</code> or <code>cursor-agent</code>. mktext runs them as they are, on your
+              own sign-in.</li>
+              <li><strong>Your shell.</strong> The terminal under the note is your own, with your
+              startup files, aliases and path.</li>
+              <li><strong>Your agents' own files.</strong> <code>CLAUDE.md</code>,
+              <code>AGENTS.md</code>, <code>.agents/skills</code> and each tool's MCP servers are
+              read by the tools as before.</li>
+            </ul>
+
+            <h4 id="from-herdr-adds">What mktext adds <a class="anchor" href="#from-herdr-adds" aria-label="Link to “What mktext adds”">#</a></h4>
+            <ul>
+              <li>A wait known exactly, never read off a screen: each ask and each gate is held by
+              mktext.</li>
+              <li>Patterns that plan the work across tools, with gates that check each step.</li>
+              <li>Notes beside the work, and a record you can search, cite and commit.</li>
+              <li>Put back through git, one note, one file or one turn.</li>
+              <li>Recent in the Folders sheet: a folder no window has open, with what its record says
+              still waits for you.</li>
+            </ul>
+
+            <h4 id="from-herdr-not">What mktext does not do <a class="anchor" href="#from-herdr-not" aria-label="Link to “What mktext does not do”">#</a></h4>
+            <dl class="limits">
+              <div><dt>Keep a run alive after the window closes</dt><dd>Not in 1.0: closing stops
+              it. Routines, <code>mktext run</code> and your CI run without the window.</dd></div>
+              <div><dt>Cloud tasks</dt><dd>No account and no server.</dd></div>
+              <div><dt>Accepting hunks</dt><dd>You approve, put back or keep. Git is the undo.</dd></div>
+              <div><dt>A price list, telemetry</dt><dd>Money only where a tool reports it, and
+              nothing measured about how you use mktext.</dd></div>
+            </dl>
+          </section>
+        </section>
+      </article>
+    </div>
+
+    <script type="module" src="docs.js"></script>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>mktext, local-first Markdown. Free to use; the source is not public for now.</span>
+        <span><a href="https://github.com/fieldvane/mktext-app">github.com/fieldvane/mktext-app</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

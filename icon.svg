@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>mktext</title>
+  <desc>
+    The coral ring the window and the site carry beside the name: a 2px ring on a 12px circle, drawn
+    at the same proportion. Nothing else, on nothing, so it reads the same on a light or a dark panel.
+  </desc>
+  <circle cx="512" cy="512" r="393" fill="none" stroke="#E07A62" stroke-width="150" />
+</svg>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Docs · mktext</title>
+    <meta name="description" content="Start here: what mktext is for, where to begin, what you can do with it, and which of a conversation, a pattern, a team, a routine or a trigger fits your work." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="docs.css" />
+    <!-- One line, so the bars can appear before docs.js has loaded; without scripts the page is
+         every topic and the full list. -->
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="wrap">
+        <a class="wordmark" href="./">mktext<span>docs</span></a>
+        <a href="./">Home</a>
+        <a aria-current="page" href="start.html">Docs</a>
+        <a href="docs.html">Reference</a>
+        <a href="guides.html">Guides</a>
+        <a href="whats-new.html">What's new</a>
+        <a href="https://github.com/fieldvane/mktext-app">GitHub</a>
+      </div>
+    </nav>
+
+    <!-- The docs home. Its shape is docs/writing-docs.md ("The docs home"), and
+         apps/desktop/scripts/check-site.mjs holds it to it: the list on the left names every topic
+         in page order, every card is one link with a title and one sentence, the choosing topic
+         has its four parts in order with a table and a drawing, every link lands. -->
+    <div class="docs-layout">
+      <div class="docs-bar">
+        <button type="button" aria-controls="docs-groups" aria-expanded="false">☰ On the docs home</button>
+        <button type="button" aria-controls="on-page" aria-expanded="false"><span aria-hidden="true">▾</span> <span class="visually-hidden">Reading:</span> <span id="on-page-where">Start here</span></button>
+      </div>
+
+      <nav class="docs-groups" id="docs-groups" aria-label="On the docs home">
+        <section class="group">
+          <h2>Docs home</h2>
+          <ul>
+            <li><a href="#start-here">Start here</a></li>
+            <li><a href="#what-you-can-do">What you can do</a></li>
+            <li><a href="#which-tool">Which tool do I use?</a></li>
+          </ul>
+        </section>
+      </nav>
+
+      <!-- Filled by docs.js with the parts of the topic being read. -->
+      <nav class="on-page" id="on-page" aria-label="On this topic"></nav>
+
+      <article>
+        <header class="docs-head">
+          <span class="eyebrow">Docs</span>
+          <h1>Your notes and your coding agents, in one folder</h1>
+          <p class="lede">Every agent's work is written down as notes, checked by the gates you
+          set, and yours to keep or put back. Claude Code, Codex, Cursor Agent and mktext's own
+          agent work side by side.</p>
+          <p class="page-facts"><span>Updated 1 Dec 2026</span></p>
+        </header>
+
+        <section class="topic cards" id="start-here">
+          <h3>Start here <a class="anchor" href="#start-here" aria-label="Link to “Start here”">#</a></h3>
+          <p class="lede">Four places to begin, by what you want to know first.</p>
+          <ul class="cards">
+            <li><a href="guides.html#quickstart"><strong>Quickstart</strong><span>Install mktext, have an agent fix one thing in five minutes, then make a pattern and a trigger.</span></a></li>
+            <li><a href="#which-tool"><strong>Which tool do I use?</strong><span>A conversation, a pattern, a team, a routine or a trigger: what each is for, side by side.</span></a></li>
+            <li><a href="whats-new.html"><strong>What's new</strong><span>What changed, newest first, each change with the topic that explains it.</span></a></li>
+            <li><a href="docs.html"><strong>Reference</strong><span>Every feature on one page: why it exists, how it works, and its limits.</span></a></li>
+          </ul>
+        </section>
+
+        <section class="topic cards" id="what-you-can-do">
+          <h3>What you can do <a class="anchor" href="#what-you-can-do" aria-label="Link to “What you can do”">#</a></h3>
+          <p class="lede">Each card is one real job, and leads to the page that walks it.</p>
+          <ul class="cards">
+            <li><a href="docs.html#setup"><strong>Set up an agent</strong><span>Setup shows what is ready and what is missing, and runs each maker's installer on your press, the command shown first.</span></a></li>
+            <li><a href="docs.html#agents-asking"><strong>Ask an agent about your code</strong><span>Ask Claude Code, Codex or Cursor Agent beside your notes, and read every file the turn changed, line by line.</span></a></li>
+            <li><a href="guides.html#build-and-review"><strong>Build a feature with checks</strong><span>A pattern plans with one tool, builds with another, and holds each step to your tests before it moves on.</span></a></li>
+            <li><a href="guides.html#review-then-propose"><strong>Review your changes before a pull request</strong><span>Two tools read your change and cite its lines, then <em>Propose it…</em> opens a pull request carrying their record.</span></a></li>
+            <li><a href="guides.html#ui-tests-after-changes"><strong>Test your UI after every change</strong><span>A trigger runs your Playwright tests after each turn that changes the interface, and asks the agent to fix what fails.</span></a></li>
+            <li><a href="guides.html#vs-code-workspace"><strong>Keep an agent in each project</strong><span>Open your VS Code workspace or a window per folder, and one key shows what waits for you in every project.</span></a></li>
+            <li><a href="guides.html#company-week"><strong>Run a small team of agents</strong><span>A lead hands your question to the members it needs, and you read each one's work under the team's card.</span></a></li>
+            <li><a href="guides.html#offline"><strong>Work offline with a model on this computer</strong><span>mktext's own agent answers through Ollama, LM Studio, llama.cpp or vLLM, with no key and no account.</span></a></li>
+            <li><a href="guides.html#routine-away"><strong>Keep work running while you are away</strong><span>A routine asks on a schedule until its goal is met, and your system's scheduler can run it with mktext closed.</span></a></li>
+            <li><a href="docs.html#patterns-how"><strong>Make a pattern by describing it</strong><span>Say the work in a sentence: one read-only turn drafts the pattern, and you save it once it draws.</span></a></li>
+          </ul>
+        </section>
+
+        <section class="topic choose" id="which-tool">
+          <h3>Which tool do I use? <a class="anchor" href="#which-tool" aria-label="Link to “Which tool do I use?”">#</a></h3>
+          <p class="lede">Five ways to give an agent work: a conversation, a pattern, a team, a
+          routine and a trigger. They differ in who decides the steps and when the work
+          starts.</p>
+          <p>Start with a conversation. When you find yourself asking for the same work the same
+          way, write it down as a pattern. Add a routine or a trigger when it should start without
+          you.</p>
+
+          <h4 id="which-tool-table">Side by side <a class="anchor" href="#which-tool-table" aria-label="Link to “Side by side”">#</a></h4>
+          <div class="table-scroll which-tool">
+            <table>
+              <thead>
+                <tr><th scope="col">Way</th><th scope="col">What it is</th><th scope="col">Who decides the steps</th><th scope="col">When it runs</th><th scope="col">Pick it when</th><th scope="col">For example</th></tr>
+              </thead>
+              <tbody>
+                <tr id="which-tool-conversation">
+                  <th scope="row"><a href="docs.html#agents-asking">Conversation</a></th>
+                  <td>You ask one tool in the Agents pane, turn by turn.</td>
+                  <td>You, one question at a time. The tool decides how within a turn.</td>
+                  <td>When you press <em>Ask ⏎</em>.</td>
+                  <td>You are exploring, or the change is small enough to read yourself.</td>
+                  <td><code>Why does the login form submit twice?</code></td>
+                </tr>
+                <tr id="which-tool-pattern">
+                  <th scope="row"><a href="docs.html#patterns">Pattern</a></th>
+                  <td>A note that writes the steps down: each step's tool, what it may do, and its gate.</td>
+                  <td>You, before it runs, in the note.</td>
+                  <td>On <em>▶ Run</em>, <code>/</code> and its name in the Agents box, <code>mktext run</code>, a routine, or your CI.</td>
+                  <td>You do the same kind of work again, and want it checked the same way each time.</td>
+                  <td><code>/review-my-changes changes</code></td>
+                </tr>
+                <tr id="which-tool-team">
+                  <th scope="row"><a href="docs.html#teams">Team</a></th>
+                  <td>A note naming a lead, its members and what it may spend.</td>
+                  <td>The lead, while it runs. It starts the members it needs.</td>
+                  <td>When you press <em>Ask the team…</em> on its card.</td>
+                  <td>You can name the roles, but not the steps, ahead of time.</td>
+                  <td><code>What should we look into next?</code></td>
+                </tr>
+                <tr id="which-tool-routine">
+                  <th scope="row"><a href="docs.html#routines">Routine</a></th>
+                  <td>A question asked for you on a schedule, until its goal is reached or a limit says stop.</td>
+                  <td>The tool, as in a conversation. mktext checks the goal after each run.</td>
+                  <td>Every hour, day, weekday or week, after each Sync, or on a cron line.</td>
+                  <td>The work belongs to a time of day, not to an event.</td>
+                  <td>Weekdays at nine, a morning brief kept in one note.</td>
+                </tr>
+                <tr id="which-tool-trigger">
+                  <th scope="row"><a href="docs.html#triggers">Trigger</a></th>
+                  <td>A note that says: when these files change, run this command.</td>
+                  <td>Your command. A failure can be handed to the conversation to fix.</td>
+                  <td>After a turn changes the files it names, when you save one, or before Save to history or Sync. On its own only once you arm it; until then it is offered.</td>
+                  <td>A check should follow every change without your asking.</td>
+                  <td><code>run: command npx playwright test</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 id="which-tool-drawing">How they fit together <a class="anchor" href="#which-tool-drawing" aria-label="Link to “How they fit together”">#</a></h4>
+          <figure class="guide-drawing">
+            <svg viewBox="0 0 680 380" width="680" height="380" role="img" aria-labelledby="which-tool-drawing-title">
+              <title id="which-tool-drawing-title">A conversation is you asking, turn by turn. A trigger follows a turn or a save, or comes before Save to history or Sync, runs your command and can ask for a fix. A team's lead decides the steps at run time. A pattern writes the steps down once, each with its tool and gate, and is started by you, a routine, the terminal or your CI.</title>
+              <defs>
+                <marker id="which-tool-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path class="arrow-head" d="M 0 0 L 10 5 L 0 10 z" />
+                </marker>
+              </defs>
+
+              <rect class="you" x="20" y="20" width="200" height="130" rx="12" />
+              <text class="name" x="36" y="46">A conversation</text>
+              <text class="small" x="36" y="72">you ask, turn by turn</text>
+              <text class="small" x="36" y="94">Ask ⏎</text>
+              <text class="small" x="36" y="128">you choose what is next</text>
+
+              <line class="link" x1="220" y1="62" x2="238" y2="62" marker-end="url(#which-tool-arrow)" />
+              <line class="link" x1="240" y1="112" x2="222" y2="112" marker-end="url(#which-tool-arrow)" />
+
+              <rect class="box" x="240" y="20" width="200" height="130" rx="12" />
+              <text class="name" x="256" y="46">A trigger</text>
+              <text class="small" x="256" y="68">after a turn or a save</text>
+              <text class="small" x="256" y="86">before history or Sync</text>
+              <text class="small" x="256" y="104">runs your command</text>
+              <text class="small" x="256" y="122">a failure: asked to fix</text>
+              <text class="small" x="256" y="140">armed, or only offered</text>
+
+              <rect class="box" x="460" y="20" width="200" height="130" rx="12" />
+              <text class="name" x="476" y="46">A team</text>
+              <text class="small" x="476" y="68">Ask the team…</text>
+              <line class="link" x1="560" y1="94" x2="520" y2="118" />
+              <line class="link" x1="560" y1="94" x2="560" y2="118" />
+              <line class="link" x1="560" y1="94" x2="600" y2="118" />
+              <circle class="station" cx="560" cy="88" r="8" />
+              <text class="small" x="574" y="92">lead</text>
+              <circle class="station" cx="520" cy="122" r="5" />
+              <circle class="station" cx="560" cy="122" r="5" />
+              <circle class="station" cx="600" cy="122" r="5" />
+              <text class="small" x="476" y="144">steps chosen at run time</text>
+
+              <line class="link" x1="150" y1="150" x2="296" y2="188" marker-end="url(#which-tool-arrow)" />
+              <text class="small" x="306" y="178">write it down once</text>
+
+              <rect class="box" x="20" y="190" width="190" height="170" rx="12" />
+              <text class="name" x="36" y="216">Who starts it</text>
+              <text class="small" x="36" y="244">you: ▶ Run</text>
+              <text class="small" x="36" y="266">you: /name scope</text>
+              <text class="small" x="36" y="288">a routine's schedule</text>
+              <text class="small" x="36" y="310">terminal: mktext run</text>
+              <text class="small" x="36" y="332">your CI</text>
+              <line class="link" x1="210" y1="275" x2="228" y2="275" marker-end="url(#which-tool-arrow)" />
+
+              <rect class="frame" x="230" y="190" width="430" height="170" rx="12" />
+              <text class="name" x="246" y="216">A pattern: the steps, written down</text>
+              <line class="thread" x1="290" y1="270" x2="625" y2="270" />
+              <circle class="station" cx="290" cy="270" r="14" />
+              <circle class="station" cx="420" cy="270" r="14" />
+              <circle class="station" cx="560" cy="270" r="14" />
+              <polygon class="gate" points="490,259 501,270 490,281 479,270" />
+              <polygon class="gate" points="625,259 636,270 625,281 614,270" />
+              <text class="small" x="490" y="248" text-anchor="middle">gate: tests</text>
+              <text class="small" x="625" y="248" text-anchor="middle">gate: you</text>
+              <text class="name" x="290" y="304" text-anchor="middle">plan</text>
+              <text class="small" x="290" y="322" text-anchor="middle">claude</text>
+              <text class="name" x="420" y="304" text-anchor="middle">build</text>
+              <text class="small" x="420" y="322" text-anchor="middle">codex</text>
+              <text class="name" x="560" y="304" text-anchor="middle">review</text>
+              <text class="small" x="560" y="322" text-anchor="middle">claude</text>
+              <text class="small" x="246" y="348">ends verified, assisted, unverified, failed or stopped</text>
+            </svg>
+            <figcaption>You decide each turn of a conversation. A pattern decides its steps ahead,
+            a team's lead while it runs, and a trigger follows your turns and saves.</figcaption>
+          </figure>
+
+          <h4 id="which-tool-examples">One goal, three ways <a class="anchor" href="#which-tool-examples" aria-label="Link to “One goal, three ways”">#</a></h4>
+          <p>The goal: test your login page. Say its code is in <code>web/login</code>, and
+          <code>npx playwright test</code> runs its tests from the top of your folder.</p>
+          <div class="ways">
+            <div id="which-tool-conversation-way">
+              <h5>In a conversation</h5>
+              <p>Press <kbd>Ctrl/⌘ G</kbd> and ask claude: <code>Fix the login form in web/login so
+              its Playwright tests pass.</code> Then type <code>! npx playwright test</code> in the
+              box to run the tests yourself. You read each answer and decide what comes next.</p>
+            </div>
+            <div id="which-tool-pattern-way">
+              <h5>As a pattern run on a scope</h5>
+              <p>Once, choose <em>◇ Describe a pattern…</em> in the palette and write <code>Build
+              with claude until npx playwright test passes, then codex reviews what changed.</code>
+              Name it <code>UI change</code> and press <em>Save</em>. From then on, type
+              <code>/ui-change web/login</code> in the Agents box and press <kbd>Enter</kbd>. The card
+              shows the scope; press <em>Run</em>. The gate runs the tests after each try, and the
+              run ends in one word.</p>
+            </div>
+            <div id="which-tool-trigger-way">
+              <h5>As a trigger after every change</h5>
+              <p>Write this block in any note, then press <em>Arm…</em> on the strip above the
+              paper, read every fact, and press <em>Arm</em>. After each turn that changes
+              <code>web/login/</code>, the tests run under the turn. When they fail in a conversation
+              with claude, claude is asked to fix it and they run again, two runs at most. Write
+              <code>when: before save to history</code> instead, and a failure holds the commit
+              until you choose <em>Save anyway</em>.</p>
+              <pre><code>```trigger
+Login tests
+  when: a turn changes web/login/
+  run: command npx playwright test
+  then: ask claude fix it
+  mode: automatic
+  tries: 2
+  spend: $1.00
+```</code></pre>
+            </div>
+          </div>
+
+          <h4 id="which-tool-around">Skills, rules, hooks and CI <a class="anchor" href="#which-tool-around" aria-label="Link to “Skills, rules, hooks and CI”">#</a></h4>
+          <p>These are not ways to start work. They shape the work that the five ways start.</p>
+          <ul>
+            <li><strong>Skills.</strong> What a tool knows how to do, in <code>.agents/skills</code>
+            or the tool's own folder. A skill is listed under <code>/</code> in the Agents box, and
+            reaches every conversation and step that tool runs. See
+            <a href="docs.html#agents-asking">Asking</a>.</li>
+            <li><strong>Rules.</strong> <code>CLAUDE.md</code> and <code>AGENTS.md</code> are read by
+            the tools themselves. They advise the agent; they do not hold it. To hold a step to a
+            rule, give it a gate in a pattern.</li>
+            <li><strong>Hooks.</strong> Your git's hooks and your tool's own hooks stay yours. mktext
+            runs your own git with them, and writes none of your tools' settings.</li>
+            <li><strong>CI.</strong> Your own GitHub Actions. A recipe runs a pattern there and opens
+            a pull request with the run's record. It has not yet run on a GitHub runner. See
+            <a href="docs.html#run-in-ci">A run in your CI</a>.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="docs.js"></script>
+  </body>
+</html>

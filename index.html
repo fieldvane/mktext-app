@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>mktext, your agents do the work and you keep it</title>
+    <meta
+      name="description"
+      content="mktext puts all your AI agents in one folder you already have. Every change tested, and yours to keep. Free to use, no account, no sign-up."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <!-- Before the first paint: the theme the visitor chose on this page, if any (otherwise the
+         stylesheet follows the system's), and the hero loop's first frame unless the visitor asked
+         for less motion. The key is landing.js's THEME_KEY. Without scripts the page follows the
+         system's theme and the loop shows its last frame. -->
+    <script>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        try {
+          const chosen = localStorage.getItem("mktext.site.theme");
+          if (chosen === "light" || chosen === "dark") root.dataset.theme = chosen;
+        } catch {}
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.dataset.loopStage = "0";
+          root.dataset.loopAhead = "1 2 3 4 5";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="landing.css" />
+    <script type="module" src="landing.js"></script>
+  </head>
+  <body>
+    <!-- The landing page. The hero window is mktext drawn in markup, moved by landing.js on one clock
+         that ticks only while it is on screen; the visible words avoid the em dash on purpose: the
+         reader asked for copy that does not read as generated. -->
+    <header class="top-bar">
+      <div class="wrap top-bar-row">
+        <a class="brand" href="#top"><svg class="ring" width="20" height="20" viewBox="0 0 1024 1024" aria-hidden="true"><circle cx="512" cy="512" r="393" fill="none" stroke="currentColor" stroke-width="150"></circle></svg>mktext</a>
+        <nav class="top-links" aria-label="Main">
+          <a class="in-page" href="#features">Features</a>
+          <a class="in-page" href="#start">Get started</a>
+          <a href="start.html">Docs</a>
+          <button type="button" class="theme-switch" data-theme-switch aria-label="Switch to the dark theme">
+            <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          </button>
+          <a class="button accent small" href="#download" data-download>Download free</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap" id="top" aria-labelledby="hero-title">
+        <h1 id="hero-title"><span>Your agents do the work.</span> <span>You keep it.</span></h1>
+        <p class="hero-line">All your AI agents in one folder. Every change tested, and yours to keep.</p>
+        <div class="actions">
+          <a class="button accent large" href="#download" data-download data-download-label>Download free for Linux</a>
+          <a class="button outline large" href="guides.html#quickstart">See it in 5 minutes</a>
+        </div>
+        <p class="small-print">Free · No account · No sign-up · macOS and Windows early</p>
+      </section>
+
+      <!-- The loop: six stages, set as data-loop-stage and data-loop-ahead on the root element (by the
+           head's script for the first frame, then by landing.js). An element marked data-from="n"
+           appears once stage n is reached; one marked data-shown-at shows at the stages it names,
+           stacked over its siblings so the window keeps one size; a step's data-at is the stage it
+           is the current one at. With no stage set, every rule draws the last frame. -->
+      <section class="loop" aria-label="mktext at work">
+        <div class="window" role="img" aria-label="The mktext window playing a short loop: you ask claude for a change, it edits the code, your tests run on their own and catch a failure, claude fixes it, the tests pass, codex reviews, and it waits for your Approve, while a chip in the title bar counts what waits for you in your other projects' windows" data-loop>
+          <div class="window-bar">
+            <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+            <span class="window-name"><svg class="ring" width="11" height="11" viewBox="0 0 1024 1024" aria-hidden="true"><circle cx="512" cy="512" r="393" fill="none" stroke="currentColor" stroke-width="150"></circle></svg>mktext</span>
+            <span>~/projects/shop</span>
+            <span class="window-elsewhere" data-from="2"><span class="amber">●</span> 1 in other windows</span>
+            <span class="window-mode">● agent mode on</span>
+          </div>
+          <div class="window-body">
+            <div class="window-rail">
+              <div class="window-views"><span class="on">Notes</span><span>Labels</span><span>History</span></div>
+              <span>README.md</span>
+              <span class="amber">triggers/</span><span class="inner">ui-tests</span>
+              <span class="coral">patterns/</span><span class="inner">build-and-review</span>
+              <span>src/</span>
+              <span class="inner spread"><span>login.tsx</span><span class="window-mark" data-from="1">cl</span></span>
+              <span class="inner spread"><span>theme.css</span><span class="window-mark" data-from="1">cl</span></span>
+              <span class="dim">agents/</span>
+            </div>
+
+            <div class="window-paper">
+              <span class="window-caption">src/login.tsx · what claude's turn changed</span>
+              <div class="window-code">
+                <div>12  const email = useField("email")</div>
+                <div class="change added">13 + const valid = email.value.includes("@")</div>
+                <div class="change removed">14 − &lt;button&gt;Sign in&lt;/button&gt;</div>
+                <div class="change added">14 + &lt;button disabled={!valid}&gt;Sign in&lt;/button&gt;</div>
+                <div class="change fixed stack"><span data-shown-at="0 1 2 3">15</span><span data-shown-at="4 5">15 + aria-describedby="email-hint"</span></div>
+              </div>
+              <div class="window-chips">
+                <span>code · 2 files, +12 −3</span>
+                <span class="put-back">↩ Put back this file</span>
+              </div>
+              <div class="window-trigger">
+                <span class="window-trigger-title">Trigger · UI tests <span class="armed">armed</span></span>
+                <span class="window-trigger-line">when a turn changes src/** · run npx playwright test</span>
+              </div>
+            </div>
+
+            <div class="window-agents">
+              <span class="window-caption">Agents · claude · ✎ Edit</span>
+              <div class="asked">Disable Sign in until the email is valid.</div>
+              <div class="agent-step stack">
+                <span data-shown-at="0"><b class="amber">◌</b> reading login.tsx…</span>
+                <span data-shown-at="3"><b class="amber">◌</b> fixing what the test said…</span>
+                <span data-shown-at="1 2 4 5"><b class="green">✓</b> edited login.tsx, theme.css</span>
+              </div>
+              <div class="reply" data-from="1">Done. The button reads the field's validity.</div>
+              <div class="tests" data-from="2">
+                <span class="muted">UI tests · npx playwright test</span>
+                <span class="stack">
+                  <span class="amber" data-shown-at="0 1 2">◌ running…</span>
+                  <span class="coral" data-shown-at="3">✕ 1 failed · login.spec.ts:14</span>
+                  <span class="green" data-shown-at="4 5">✓ 12 passed</span>
+                </span>
+                <span class="stack muted">
+                  <span data-shown-at="0 1 2">ran on its own after the turn</span>
+                  <span data-shown-at="3">asked claude to fix it · try 1 of 2</span>
+                  <span data-shown-at="4 5">after claude’s fix</span>
+                </span>
+              </div>
+              <div class="review" data-from="4">codex reviewed · cites login.tsx:13 <span class="green">seen</span></div>
+              <div class="waiting" data-from="5">
+                <span class="waiting-said"><span class="amber">●</span> Waiting on you</span>
+                <div class="waiting-buttons"><span class="approve">Approve</span><span>Ask for changes</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ol class="loop-steps" aria-label="What the loop shows">
+          <li data-at="0"><span>1</span>You ask</li>
+          <li data-at="1"><span>2</span>It changes code</li>
+          <li data-at="2"><span>3</span>Your tests run</li>
+          <li data-at="3"><span>4</span>It fixes the failure</li>
+          <li data-at="5"><span>5</span>You approve</li>
+        </ol>
+      </section>
+
+      <section class="works-with" aria-label="Works with">
+        <div class="wrap works-with-row">
+          <span class="works-with-said">Works with the tools you have</span><span>claude</span><span>codex</span><span>cursor-agent</span><span>Ollama</span><span>MCP</span><span>git</span>
+        </div>
+      </section>
+
+      <!-- Every job the docs home's cards promise (start.html#what-you-can-do) is linked from this
+           page, by a step, a feature row or a card in the box; check-site.mjs holds the two. -->
+      <section class="wrap section" id="start" aria-labelledby="start-title">
+        <h2 class="centred" id="start-title">Up and running in three steps.</h2>
+        <ol class="three-steps">
+          <li><a class="card" href="#download"><span class="step-number">1</span><h3>Download it</h3><p>One file, or one line in a terminal. No account to make.</p></a></li>
+          <li><a class="card" href="docs.html#workspace"><span class="step-number">2</span><h3>Open a folder you already have</h3><p>Or your VS Code workspace. Your notes stay plain Markdown files. Nothing is moved or locked in.</p></a></li>
+          <li><a class="card" href="docs.html#agents-asking"><span class="step-number">3</span><h3>Ask any agent</h3><p>claude, codex, cursor, or a model on your computer. Read what it changed.</p></a></li>
+        </ol>
+      </section>
+
+      <section class="wrap features" id="features" aria-label="Features">
+        <div class="feature">
+          <div class="feature-words">
+            <p class="eyebrow">Build features you can trust</p>
+            <h2>One builds. Another reviews. Your tests decide.</h2>
+            <p>Write the process once as a note, or describe it in a sentence. It runs the same way every time.</p>
+            <a class="more" href="guides.html#build-and-review">How it works →</a>
+          </div>
+          <div class="feature-card mono">
+            <span>build · <span class="teal">codex</span> · until make test passes</span>
+            <span>review · <span class="accent-text">claude</span> · cites every line</span>
+            <span>you · Approve</span>
+            <span class="teal verified">✓ verified, on its own branch</span>
+          </div>
+        </div>
+
+        <div class="feature flip">
+          <div class="feature-words">
+            <p class="eyebrow">Every project at once</p>
+            <h2>An agent in each project. One key to what waits.</h2>
+            <p>Each folder opens in a window of its own, and opening another stops nothing. Ctrl/⌘ Shift J lists what waits for you in every one, the longest wait first. Enter takes you there.</p>
+            <a class="more" href="guides.html#vs-code-workspace">How it works →</a>
+          </div>
+          <div class="feature-card folders">
+            <span class="mono quiet small">Folders · Ctrl/⌘ Shift J</span>
+            <div class="folder-row"><span class="folder-name">shop</span><span class="quiet">this window</span></div>
+            <div class="folder-row chosen"><span class="folder-name">api</span><span><span class="accent-text">●</span> claude asks to change a file · 4 min</span></div>
+            <div class="folder-row"><span class="folder-name">web</span><span><span class="accent-text">●</span> a pattern run · a step asks for your approval</span></div>
+            <div class="folder-row"><span class="folder-name">notes</span><span><span class="teal">✓</span> codex · landed</span></div>
+            <span class="mono quiet small">Enter · go there</span>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-words">
+            <p class="eyebrow">Keep only the good part</p>
+            <h2>See every line it changed. Put back one file.</h2>
+            <p>Undo goes through git, so nothing is ever lost.</p>
+            <a class="more" href="guides.html#put-back-a-file">How it works →</a>
+          </div>
+          <div class="feature-card">
+            <span class="mono quiet small">code · 2 files, +12 −3</span>
+            <div class="file-row mono">src/login.tsx <span class="teal">+9 −2</span></div>
+            <div class="file-row mono spread"><span>src/theme.css <span class="teal">+3 −1</span></span><span class="accent-text">↩ Put back this file</span></div>
+          </div>
+        </div>
+
+        <div class="feature flip">
+          <div class="feature-words">
+            <p class="eyebrow">A team of agents</p>
+            <h2>A lead hands out the work. You answer its questions.</h2>
+            <p>Start from a research lab, a software product or an operations team. Every message is a note you can read.</p>
+            <a class="more" href="guides.html#company-week">How it works →</a>
+          </div>
+          <div class="feature-card channel">
+            <span class="mono quiet small"># Channel</span>
+            <div class="channel-question">lead asks you: Do the beta partners count?</div>
+            <div class="soft">lead → researcher: Check the partner list against the release note.</div>
+            <div class="soft">researcher → lead: 4 of 6 are on it. Notes in drafts/partners.md.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="box-title">
+        <div class="wrap section">
+          <h2 id="box-title">Everything else in the box.</h2>
+          <ul class="box">
+            <li><a class="card" href="docs.html#agents-many"><h3>Agents side by side</h3><p>Ask all of them at once and compare.</p></a></li>
+            <li><a class="card" href="guides.html#offline"><h3>Offline, no key</h3><p>mktext's own agent on a model on your computer.</p></a></li>
+            <li><a class="card" href="docs.html#patterns-how"><h3>Describe it</h3><p>/pattern and /trigger write the process for you.</p></a></li>
+            <li><a class="card" href="guides.html#routine-away"><h3>Routines</h3><p>Work done for you on a schedule, even when closed.</p></a></li>
+            <li><a class="card" href="docs.html#live"><h3>Live preview</h3><p>Run your web app beside the note, and publish it.</p></a></li>
+            <li><a class="card" href="guides.html#review-then-propose"><h3>Pull requests</h3><p>The run's record becomes the pull request's body.</p></a></li>
+            <li><a class="card" href="docs.html#agents-mcp"><h3>MCP servers</h3><p>Add, test and share them across every tool.</p></a></li>
+            <li><a class="card" href="docs.html#version-control"><h3>Your history, in git</h3><p>See which agent wrote each version.</p></a></li>
+            <li><a class="card" href="guides.html#ui-tests-after-changes"><h3>Tests after every change</h3><p>Your checks run when files change. A failure goes back to the agent.</p></a></li>
+            <li><a class="card" href="docs.html#workspaces"><h3>Opens like VS Code</h3><p>A folder or a .code-workspace, dotfiles and all, in VS Code's order.</p></a></li>
+            <li><a class="card" href="docs.html#view"><h3>Arrange the window</h3><p>Hide the rail, the note or the right side. Two panes side by side, or a note in its own window.</p></a></li>
+            <li><a class="card" href="docs.html#dictate"><h3>Say it instead</h3><p>Dictate to an agent, written down on this computer: no key, nothing sent. Or use a provider you chose. The words wait for your Enter.</p></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="wrap section docs-block" id="docs" aria-labelledby="docs-title">
+        <div class="docs-words">
+          <h2 id="docs-title">Nothing runs until you say so.</h2>
+          <p>You approve or put back every change an agent makes. Checks run on their own only once you arm them. No account, no telemetry, and your keys stay in your keychain. It asks GitHub about a new version only if you say yes, and <a href="docs.html#updates">restarts into it</a> only when you press.</p>
+          <p><a href="docs.html#setup">Setup</a> shows what is ready and installs what is missing with each maker's own installer, on your press.</p>
+        </div>
+        <ul class="docs-links">
+          <li><a href="guides.html#quickstart"><span>Quickstart, five minutes</span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="guides.html#coming-from"><span>Coming from Claude Code, Cursor or Codex</span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="whats-new.html"><span>What's new</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </section>
+
+      <section class="download" id="download" aria-labelledby="download-title">
+        <div class="wrap download-inner">
+          <h2 id="download-title">Try it on a folder you already have.</h2>
+          <p class="download-line">Free. No account. Remove it with one command.</p>
+          <div class="actions">
+            <a class="button coral large" href="docs.html#install" data-download data-download-label>Download free for Linux</a>
+            <a class="button outline-dark large" href="https://github.com/fieldvane/mktext-app/releases" data-download-others>macOS · Windows (early)</a>
+          </div>
+          <p class="download-detail" data-download-detail hidden></p>
+          <div class="install-line">
+            <code id="install-command">curl -fsSL https://raw.githubusercontent.com/fieldvane/mktext-app/main/install.sh | sh</code>
+            <button type="button" class="copy" data-copy="install-command">Copy</button>
+            <span class="visually-hidden" role="status" data-copy-said></span>
+          </div>
+          <p class="licence">Free to use under the <a href="https://github.com/fieldvane/mktext-app/blob/main/LICENSE">mktext licence</a> · The source is not public for now · <a href="https://github.com/fieldvane/mktext-app/issues">Issues on GitHub</a></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- The site navigation: every page of the documentation, as every page of the site has it
+         (check-site.mjs holds it); the bar at the top keeps to this page and the docs home. -->
+    <footer class="site-foot">
+      <div class="wrap">
+        <nav aria-label="Site">
+          <a href="start.html">Docs</a>
+          <a href="docs.html">Reference</a>
+          <a href="guides.html">Guides</a>
+          <a href="whats-new.html">What's new</a>
+          <a href="https://github.com/fieldvane/mktext-app/releases">Releases</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

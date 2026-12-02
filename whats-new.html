@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>What's new · mktext</title>
+    <meta name="description" content="What changed in mktext, newest first: each change said by what you can now do, with where it works and the page that explains it." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="docs.css" />
+    <!-- One line, so the bars and the search can appear before docs.js has loaded; without
+         scripts the page is every entry and the full list. -->
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="wrap">
+        <a class="wordmark" href="./">mktext<span>new</span></a>
+        <a href="./">Home</a>
+        <a href="start.html">Docs</a>
+        <a href="docs.html">Reference</a>
+        <a href="guides.html">Guides</a>
+        <a aria-current="page" href="whats-new.html">What's new</a>
+        <a href="https://github.com/fieldvane/mktext-app">GitHub</a>
+      </div>
+    </nav>
+
+    <!-- What's new. Its shape is docs/writing-docs.md ("What's new"), and
+         apps/desktop/scripts/check-site.mjs holds it to it: one dated topic a day, newest first,
+         its id the date it names; each change an h4 whose id begins with the day's, saying what
+         you can now do, then a paragraph that links where it is explained. Every link lands. -->
+    <div class="docs-layout">
+      <div class="docs-bar">
+        <button type="button" aria-controls="docs-groups" aria-expanded="false">☰ Every day</button>
+        <button type="button" aria-controls="on-page" aria-expanded="false"><span aria-hidden="true">▾</span> <span class="visually-hidden">Reading:</span> <span id="on-page-where">1 December 2026</span></button>
+      </div>
+
+      <nav class="docs-groups" id="docs-groups" aria-label="Every day">
+        <form class="docs-search" role="search" onsubmit="return false">
+          <label class="visually-hidden" for="docs-search">Search what's new</label>
+          <input id="docs-search" type="search" placeholder="Search what's new  /" autocomplete="off" spellcheck="false" />
+          <span class="docs-search-count" id="docs-search-count" aria-live="polite"></span>
+        </form>
+        <ol class="docs-results" id="docs-results" role="listbox" aria-label="Days found" hidden></ol>
+        <section class="group">
+          <h2>December 2026</h2>
+          <ul>
+            <li><a href="#on-2026-12-01">1 December</a></li>
+          </ul>
+        </section>
+        <section class="group">
+          <h2>November 2026</h2>
+          <ul>
+            <li><a href="#on-2026-11-30">30 November</a></li>
+            <li><a href="#on-2026-11-29">29 November</a></li>
+            <li><a href="#on-2026-11-27">27 November</a></li>
+            <li><a href="#on-2026-11-25">25 November</a></li>
+            <li><a href="#on-2026-11-23">23 November</a></li>
+          </ul>
+        </section>
+      </nav>
+
+      <!-- Filled by docs.js with the changes of the day being read. -->
+      <nav class="on-page" id="on-page" aria-label="On this day"></nav>
+
+      <article>
+        <header class="docs-head">
+          <span class="eyebrow">What's new</span>
+          <h1>What's new in mktext</h1>
+          <p class="lede">What you can do now that you could not before, newest first. Each change
+          links the page that explains it.</p>
+          <p>mktext is made and used daily on Linux. The macOS and Windows builds are early: most
+          of what follows has not yet been tried by hand on either. 1.0, the first release, is not
+          out yet. Until it is, these changes are in no download. Everything from before 23
+          November is in the <a href="docs.html">Reference</a>.</p>
+          <p class="page-facts"><span>Updated 1 Dec 2026</span></p>
+        </header>
+
+        <section class="topic update" id="on-2026-12-01">
+          <h3><time datetime="2026-12-01">1 December 2026</time> <a class="anchor" href="#on-2026-12-01" aria-label="Link to “1 December 2026”">#</a></h3>
+          <p class="lede">Dictation that stays on your computer, with nothing to install,
+          everything mktext needs in one list with a light each, set up with one press, and word
+          when a new version is out, if you want it.</p>
+
+          <h4 id="on-2026-12-01-dictate-here">Speak your question, written down on this computer <a class="anchor" href="#on-2026-12-01-dictate-here" aria-label="Link to “Speak your question, written down on this computer”">#</a></h4>
+          <p>It has run by hand on Linux, not yet in the desktop window with a real microphone, and
+          not yet on macOS or Windows. Under <em>Dictation</em> in <em># Models and keys</em>, the
+          <em>Built in</em> card downloads a speech model once (148 MB for <em>Base</em>), and
+          what you say is written down inside mktext, never sent. A model you chose and then
+          removed is said, and no provider is asked instead. See
+          <a href="docs.html#dictate">Dictate</a>, or
+          <a href="guides.html#speak-here">Speak your questions</a>.</p>
+
+          <h4 id="on-2026-12-01-setup">See what is ready, and set up what is missing <a class="anchor" href="#on-2026-12-01-setup" aria-label="Link to “See what is ready, and set up what is missing”">#</a></h4>
+          <p>Setup shows Claude Code, Codex, Cursor Agent, Git, GitHub, gzer0 and Dictation, each with a light
+          and what it is for. <em>Set up</em> runs each maker's installer and sign-in in the
+          terminal, the command shown first, and a chip in the top bar says what is left. Tried on
+          Linux; the installers are not yet run from Setup on Windows or macOS. See
+          <a href="docs.html#setup">Setup</a>.</p>
+
+          <h4 id="on-2026-12-01-updates">Be told when a new version is out, and restart into it <a class="anchor" href="#on-2026-12-01-updates" aria-label="Link to “Be told when a new version is out, and restart into it”">#</a></h4>
+          <p>Only if you say yes on the first run, or in About: once a day while mktext is open,
+          it asks GitHub which version is newest, and downloads a new one from GitHub for you to
+          restart into. Nothing about you or your notes is sent. mktext counts nothing; GitHub
+          counts release downloads, as it does any download. A chip offers <em>Restart to
+          update</em>, or, for a copy your package manager installed, the command, typed in the
+          terminal for you to run. The real check, download and restart have not yet run
+          anywhere. See <a href="docs.html#updates">Updates</a>.</p>
+
+          <h4 id="on-2026-12-01-feedback">Report a bug, ask for a feature, or say what bothers you <a class="anchor" href="#on-2026-12-01-feedback" aria-label="Link to “Report a bug, ask for a feature, or say what bothers you”">#</a></h4>
+          <p>The <kbd>?</kbd> dialog, About and the palette offer <em>Report a bug</em>,
+          <em>Ask for a feature</em> and <em>Tell us what bothers you</em>. Each opens that form on
+          mktext's public GitHub repository, with the version, build and system filled in, and
+          nothing is sent until you submit it there. See
+          <a href="docs.html#trouble">Troubleshooting</a>.</p>
+
+          <h4 id="on-2026-12-01-free">Free to use, with the source not public for now <a class="anchor" href="#on-2026-12-01-free" aria-label="Link to “Free to use, with the source not public for now”">#</a></h4>
+          <p>mktext is free for personal and commercial use, on as many of your computers as you
+          like, under the mktext licence. Your notes stay yours. The source code is not public for
+          now, and still there is no account, no sign-up and no telemetry. About opens the licence
+          and the third-party notices, the work of others mktext is built with. See
+          <a href="docs.html#install">Install</a>.</p>
+
+          <h4 id="on-2026-12-01-codex">Codex installs without Node.js <a class="anchor" href="#on-2026-12-01-codex" aria-label="Link to “Codex installs without Node.js”">#</a></h4>
+          <p>Codex is installed with OpenAI's own standalone installer, so it no longer needs
+          Node.js first. See <a href="docs.html#setup">Setup</a>.</p>
+        </section>
+
+        <section class="topic update" id="on-2026-11-30">
+          <h3><time datetime="2026-11-30">30 November 2026</time> <a class="anchor" href="#on-2026-11-30" aria-label="Link to “30 November 2026”">#</a></h3>
+          <p class="lede">Checks that follow your changes and guard your commits, a pattern run on
+          part of your folder, a pattern or a trigger drafted from a sentence, the window arranged
+          as VS Code arranges it, your question spoken instead of typed, a window for each
+          folder, several folders in one window, a note in a window of its own, and what waits in
+          every window a key away.</p>
+
+          <h4 id="on-2026-11-30-folders-sheet">What waits in every window, one key away <a class="anchor" href="#on-2026-11-30-folders-sheet" aria-label="Link to “What waits in every window, one key away”">#</a></h4>
+          <p>A chip beside the folder's name counts what waits in your other windows.
+          <kbd>Ctrl/⌘ Shift J</kbd> opens the Folders sheet with the longest wait selected:
+          <kbd>Enter</kbd> brings its window forward on it. The sheet also lists the folders you
+          opened lately with what their record says still waits, Activity's Inbox ends with the
+          other windows, and a notification names its folder. See
+          <a href="docs.html#folders-sheet">The Folders sheet</a>.</p>
+
+          <h4 id="on-2026-11-30-pop-out">Pop a note out into a window of its own <a class="anchor" href="#on-2026-11-30-pop-out" aria-label="Link to “Pop a note out into a window of its own”">#</a></h4>
+          <p>Press <em>Pop out</em> beside the note's name, or <kbd>Ctrl/⌘ Alt N</kbd>, and the note
+          opens in a window you can drag to another screen, with Write, Preview and Split. The main
+          window shows where it is instead of a second copy, so the two never save over each other.
+          <em>Bring it back</em>, or closing its window, saves it and opens it in the main window
+          again. Tried on Linux. See <a href="docs.html#view">The view</a>.</p>
+
+          <h4 id="on-2026-11-30-workspaces">Several folders in one window, from your VS Code workspace <a class="anchor" href="#on-2026-11-30-workspaces" aria-label="Link to “Several folders in one window, from your VS Code workspace”">#</a></h4>
+          <p>Open a <code>.code-workspace</code> and its folders are rows in one window, each with
+          its own record, labels and agents. Adding, removing or reordering a folder writes the
+          file's <code>folders</code> at once and keeps everything else of it; a folder that is not
+          there is said, with <em>Locate…</em>. Tried on Linux. See
+          <a href="docs.html#workspaces">Several folders in one window</a>.</p>
+
+          <h4 id="on-2026-11-30-windows">A window for each folder <a class="anchor" href="#on-2026-11-30-windows" aria-label="Link to “A window for each folder”">#</a></h4>
+          <p>Open a folder while an agent works and it opens in a new window, so nothing here
+          stops. <kbd>Ctrl/⌘ Alt O</kbd> opens one beside this one, and
+          <code>mktext &lt;folder&gt;</code> from a terminal opens it in the mktext already
+          running. A folder open in one window brings that window forward, and the next launch
+          opens every window you had. Tried on Linux. See <a href="docs.html#windows">Windows</a>.</p>
+
+          <h4 id="on-2026-11-30-layout">Put the note away and keep two panes side by side <a class="anchor" href="#on-2026-11-30-layout" aria-label="Link to “Put the note away and keep two panes side by side”">#</a></h4>
+          <p>Three controls in the title bar, as in VS Code, put away the rail, the paper or the
+          right side, with <kbd>Ctrl/⌘ \</kbd>, <kbd>Ctrl/⌘ Alt P</kbd> and <kbd>Ctrl/⌘ Alt B</kbd>.
+          With the paper away, the rail stretches into its room, or Agents and the Outline, or Live
+          and the conversation, stand side by side. It has been tried in the browser preview, not yet in the desktop window. See
+          <a href="docs.html#view">The view</a>.</p>
+
+          <h4 id="on-2026-11-30-triggers">Test your UI after every change <a class="anchor" href="#on-2026-11-30-triggers" aria-label="Link to “Test your UI after every change”">#</a></h4>
+          <p>Your command, such as <code>npx playwright test</code>, runs after a turn changes the
+          files a trigger names, when you save, or before Save to history or Sync. Armed on this
+          computer, it runs on its own, asks the conversation to fix a failure, and a failure holds a
+          commit or a push. Unarmed, it is only offered. A trigger can also ask an agent in a new
+          conversation held to its tool and grant, or run a pattern on exactly the files that fired
+          it. See <a href="docs.html#triggers">Triggers</a>, or
+          <a href="guides.html#ui-tests-after-changes">Test your UI after every
+          change</a>.</p>
+
+          <h4 id="on-2026-11-30-scope">Point a pattern at part of your folder <a class="anchor" href="#on-2026-11-30-scope" aria-label="Link to “Point a pattern at part of your folder”">#</a></h4>
+          <p>The run card's <em>Scope</em> field takes a folder, a file, a glob or
+          <code>changes</code>, and every step is told those paths. A review counts its cited lines
+          only inside the scope. See <a href="docs.html#patterns-how">Patterns</a>.</p>
+
+          <h4 id="on-2026-11-30-slash">Start a pattern from the Agents box <a class="anchor" href="#on-2026-11-30-slash" aria-label="Link to “Start a pattern from the Agents box”">#</a></h4>
+          <p>Type <code>/</code> and your folder's patterns are listed by name.
+          <code>/review-my-changes changes</code> opens that pattern's card on what the conversation
+          changed since your last commit, and nothing runs until you press <em>Run</em>. See
+          <a href="docs.html#agents-asking">Asking</a>.</p>
+
+          <h4 id="on-2026-11-30-describe">Describe a pattern in a sentence <a class="anchor" href="#on-2026-11-30-describe" aria-label="Link to “Describe a pattern in a sentence”">#</a></h4>
+          <p><em>◇ Describe a pattern…</em> in the palette, or <code>/pattern</code> in the Agents
+          box, drafts a pattern from your words in one read-only turn. The draft is drawn in the
+          dialog, and <em>Save</em> works only once it draws. See
+          <a href="docs.html#patterns-how">Patterns</a>.</p>
+
+          <h4 id="on-2026-11-30-describe-trigger">Describe a trigger in a sentence <a class="anchor" href="#on-2026-11-30-describe-trigger" aria-label="Link to “Describe a trigger in a sentence”">#</a></h4>
+          <p><em>◇ Describe a trigger…</em> in the palette or in Routines, or <code>/trigger</code>
+          in the Agents box, drafts a trigger from your words and draws it as its card.
+          <em>Save</em> puts it in <code>triggers/</code>, not armed. It has been tried in the
+          browser preview, not yet with a real tool drafting. See
+          <a href="docs.html#triggers-how">Triggers</a>, or
+          <a href="guides.html#review-after-changes">Review every change with a pattern</a>.</p>
+
+          <h4 id="on-2026-11-30-dictate">Speak your question instead of typing it <a class="anchor" href="#on-2026-11-30-dictate" aria-label="Link to “Speak your question instead of typing it”">#</a></h4>
+          <p>It has been tried in the browser preview with a test microphone, not yet with a real
+          one on any system. Press the microphone beside <em>Ask</em>, or hold <kbd>Ctrl/⌘ ⇧
+          Space</kbd>, and speak: a provider you chose writes it down, a server on this computer with
+          no key or OpenAI or Groq with yours, and the words land at the caret unsent. See
+          <a href="docs.html#dictate">Dictate</a>.</p>
+
+          <h4 id="on-2026-11-30-check">Let your agents check a pattern before they write it <a class="anchor" href="#on-2026-11-30-check" aria-label="Link to “Let your agents check a pattern before they write it”">#</a></h4>
+          <p>Offered your record, claude, codex or cursor-agent can read the grammar of a pattern or
+          a trigger and check a block before writing it. See
+          <a href="docs.html#record-for-agents">Your record, for your agents</a>.</p>
+
+          <h4 id="on-2026-11-30-debugger">Find why a bug happens before it is fixed <a class="anchor" href="#on-2026-11-30-debugger" aria-label="Link to “Find why a bug happens before it is fixed”">#</a></h4>
+          <p><em>◇ New agent…</em> offers an eighth starter, the debugger. It lists what could
+          cause the fault, adds logging to tell those apart, then writes a reproduction, and a
+          <code>gate: command</code> on its step holds it to yours. It has not yet run with a real
+          tool under a command gate. See
+          <a href="docs.html#agents-as-notes">Agents as notes</a>.</p>
+
+          <h4 id="on-2026-11-30-cursor">Keep using Cursor's agent after its move to Grok Build <a class="anchor" href="#on-2026-11-30-cursor" aria-label="Link to “Keep using Cursor's agent after its move to Grok Build”">#</a></h4>
+          <p>Cursor's documentation now leads to Grok Build. Its installer still installs
+          <code>cursor-agent</code>, and mktext reads it as before. Grok Build's own
+          <code>grok</code> is not driven yet. See
+          <a href="guides.html#from-cursor">Coming from Cursor</a>.</p>
+        </section>
+
+        <section class="topic update" id="on-2026-11-29">
+          <h3><time datetime="2026-11-29">29 November 2026</time> <a class="anchor" href="#on-2026-11-29" aria-label="Link to “29 November 2026”">#</a></h3>
+          <p class="lede">Teams, code you can read and put back, reviews and pull requests from the
+          record, and more from your own models.</p>
+
+          <h4 id="on-2026-11-29-teams">Run a small team of agents <a class="anchor" href="#on-2026-11-29-teams" aria-label="Link to “Run a small team of agents”">#</a></h4>
+          <p><em>◇ New team…</em> makes one of five company starters, with a board and a routine
+          written paused. <em>Ask the team…</em> on its card puts your question to the lead, which
+          starts the members it needs. See <a href="guides.html#company-week">A team's week of
+          work</a>.</p>
+
+          <h4 id="on-2026-11-29-inbox">See what waits for you, by team <a class="anchor" href="#on-2026-11-29-inbox" aria-label="Link to “See what waits for you, by team”">#</a></h4>
+          <p>Activity opens on the Inbox, headed by team, with what finished since you last looked.
+          <em>Keep as a note</em> keeps it as a digest. A desktop notification says when an agent
+          starts waiting for you. See <a href="docs.html#agents-attention">What wants you</a>.</p>
+
+          <h4 id="on-2026-11-29-code">Read a turn's code, and put one file back <a class="anchor" href="#on-2026-11-29-code" aria-label="Link to “Read a turn's code, and put one file back”">#</a></h4>
+          <p>A turn's foot counts the code it changed, and each file opens by line, with nothing to
+          accept. <em>↩ Put back this file</em> sets one file's changes aside in git's stash. See
+          <a href="guides.html#put-back-a-file">Put one file back</a>.</p>
+
+          <h4 id="on-2026-11-29-comments">Comment on lines, then ask once <a class="anchor" href="#on-2026-11-29-comments" aria-label="Link to “Comment on lines, then ask once”">#</a></h4>
+          <p>Select a passage in a note an agent wrote and press <em>✎ Comment</em>, or press the
+          <code>+</code> beside a line of a change. Each comment waits in the box as a chip, and all
+          of them go with your next question. See <a href="docs.html#agents-asking">Asking</a>.</p>
+
+          <h4 id="on-2026-11-29-review">Have two tools review your changes <a class="anchor" href="#on-2026-11-29-review" aria-label="Link to “Have two tools review your changes”">#</a></h4>
+          <p><em>Review my changes…</em> in History has claude review and codex critique what you
+          have not saved to history. Every line they cite is checked against your change. See
+          <a href="guides.html#review-then-propose">Review before a pull request</a>.</p>
+
+          <h4 id="on-2026-11-29-propose">Open a pull request from the record <a class="anchor" href="#on-2026-11-29-propose" aria-label="Link to “Open a pull request from the record”">#</a></h4>
+          <p>Tested against a stand-in for <code>gh</code>, and not yet on GitHub itself:
+          <em>Propose it…</em> opens a pull request whose body is the run's record. It goes through
+          your own <code>gh</code>. See
+          <a href="docs.html#version-control">Version control</a>.</p>
+
+          <h4 id="on-2026-11-29-ship">Build an app from a paragraph, and publish it <a class="anchor" href="#on-2026-11-29-ship" aria-label="Link to “Build an app from a paragraph, and publish it”">#</a></h4>
+          <p>Built, with no real publish made yet: the <em>Build and ship</em> starter plans, builds
+          and checks an app, and you publish it to gzer0.app in one press. gzer0's server refused new
+          projects when this was written. See
+          <a href="guides.html#ship-a-web-app">Put a web app live</a>.</p>
+
+          <h4 id="on-2026-11-29-chrome">Let an agent look at your page in Chrome <a class="anchor" href="#on-2026-11-29-chrome" aria-label="Link to “Let an agent look at your page in Chrome”">#</a></h4>
+          <p>Tried with claude, not yet with codex or cursor-agent: Chrome DevTools is on the
+          Shelf's <em>Web app</em> kit. The pictures it takes land in <code>attachments/</code>.
+          See
+          <a href="docs.html#agents-mcp">MCP servers</a>.</p>
+
+          <h4 id="on-2026-11-29-channel">Read agents talking on a run's channel <a class="anchor" href="#on-2026-11-29-channel" aria-label="Link to “Read agents talking on a run's channel”">#</a></h4>
+          <p>The agents a step started post to each other and to you, in the run's <em># Channel</em>
+          tab. You can post too, and <code>agents/channels/</code> keeps it as a note. See
+          <a href="docs.html#agents-channel">The run's channel</a>.</p>
+
+          <h4 id="on-2026-11-29-own-agent">Keep a long conversation going with your own model <a class="anchor" href="#on-2026-11-29-own-agent" aria-label="Link to “Keep a long conversation going with your own model”">#</a></h4>
+          <p>Near the model's limit, a conversation with mktext's own agent is summarised, and the
+          model is told to keep every decision. <code>/model</code> moves it to another model
+          between turns. See <a href="docs.html#mktext-ask">mktext's own agent</a>.</p>
+
+          <h4 id="on-2026-11-29-doors">Start with a key, a local model or a tool you have <a class="anchor" href="#on-2026-11-29-doors" aria-label="Link to “Start with a key, a local model or a tool you have”">#</a></h4>
+          <p>When you choose to write with an agent, the first run offers three doors:
+          <em>Use a key</em>, <em>Use a model on this computer</em> or <em>Use a tool you
+          have</em>. See <a href="docs.html#first-run">First run</a>.</p>
+
+          <h4 id="on-2026-11-29-pick-up">Pick up where you left off <a class="anchor" href="#on-2026-11-29-pick-up" aria-label="Link to “Pick up where you left off”">#</a></h4>
+          <p>A run stopped when mktext closed is offered <em>Carry on…</em> when you open the folder
+          again, only where mktext can take it up. <code>/btw</code> asks a side question, and
+          claude and codex fork a conversation through their own session. See
+          <a href="guides.html#pick-up">Pick up where you left off</a>.</p>
+
+          <h4 id="on-2026-11-29-mode">Keep agent mode on behind another pane <a class="anchor" href="#on-2026-11-29-mode" aria-label="Link to “Keep agent mode on behind another pane”">#</a></h4>
+          <p>Opening Routines, Activity or MCP leaves agent mode on, and routines run while it is
+          on. Only putting the Agents pane away turns it off. See
+          <a href="docs.html#agents">Agents</a>.</p>
+
+          <h4 id="on-2026-11-29-ci">Run a pattern in your own CI <a class="anchor" href="#on-2026-11-29-ci" aria-label="Link to “Run a pattern in your own CI”">#</a></h4>
+          <p>Rehearsed on Linux, and not yet run on a GitHub runner: a recipe runs a pattern in your
+          GitHub Actions and opens a pull request with the run's record. See
+          <a href="guides.html#ci">A pull request from your CI</a>.</p>
+
+          <h4 id="on-2026-11-29-bench">Compare one agent, a pattern and a team <a class="anchor" href="#on-2026-11-29-bench" aria-label="Link to “Compare one agent, a pattern and a team”">#</a></h4>
+          <p><code>mktext bench</code> runs the same tasks three ways, scored by each task's own
+          check, and writes the scores into a note under <code>bench/</code>. There is no benchmark
+          in the window yet. See <a href="docs.html#bench">Benchmarks</a>.</p>
+
+          <h4 id="on-2026-11-29-install">Install on Linux with every file checked <a class="anchor" href="#on-2026-11-29-install" aria-label="Link to “Install on Linux with every file checked”">#</a></h4>
+          <p>The install script installs nothing when the release's checksums cannot be fetched, and
+          puts <code>mktext-cli</code> beside an AppImage. The app names <code>mktext-cli</code>
+          wherever it tells you to type it. See <a href="docs.html#install">Install</a>.</p>
+
+          <h4 id="on-2026-11-29-guides">Learn a task end to end <a class="anchor" href="#on-2026-11-29-guides" aria-label="Link to “Learn a task end to end”">#</a></h4>
+          <p>The guides walk ten real tasks from start to finish, with a page for each of Claude
+          Code, Cursor, Codex and herdr. See <a href="guides.html">Guides</a>.</p>
+        </section>
+
+        <section class="topic update" id="on-2026-11-27">
+          <h3><time datetime="2026-11-27">27 November 2026</time> <a class="anchor" href="#on-2026-11-27" aria-label="Link to “27 November 2026”">#</a></h3>
+          <p class="lede">Agents that start agents, watched from the window.</p>
+
+          <h4 id="on-2026-11-27-starting">Let a step start the agents you named <a class="anchor" href="#on-2026-11-27-starting" aria-label="Link to “Let a step start the agents you named”">#</a></h4>
+          <p>Tried on Linux, and not yet on a Windows machine: a step that says <code>may start:
+          researcher, critic</code> starts those agents while it works. It hears what each came to,
+          and each grows as a station under it, with a tab of its own. See
+          <a href="docs.html#agents-starting">Agents that start agents</a>.</p>
+        </section>
+
+        <section class="topic update" id="on-2026-11-25">
+          <h3><time datetime="2026-11-25">25 November 2026</time> <a class="anchor" href="#on-2026-11-25" aria-label="Link to “25 November 2026”">#</a></h3>
+          <p class="lede">Checks a step must pass, agents kept as notes, and models on your own
+          computer.</p>
+
+          <h4 id="on-2026-11-25-gates">Hold each step to a check <a class="anchor" href="#on-2026-11-25-gates" aria-label="Link to “Hold each step to a check”">#</a></h4>
+          <p>A gate is what a step must pass before the run moves on: a command, a ticked note, its
+          claims held to what it did, a page that answers, or you. Every run ends verified, assisted,
+          unverified, failed or stopped. See <a href="docs.html#patterns">Patterns</a>.</p>
+
+          <h4 id="on-2026-11-25-agents">Define an agent once, in a note <a class="anchor" href="#on-2026-11-25-agents" aria-label="Link to “Define an agent once, in a note”">#</a></h4>
+          <p>An <code>agent</code> block gives an agent a role in your words, a tool and the most it
+          may do. A pattern's step names it in place of a tool, and gets the narrower of the two
+          grants. See <a href="docs.html#agents-as-notes">Agents as notes</a>.</p>
+
+          <h4 id="on-2026-11-25-handoff">Pass each step what the step before it decided <a class="anchor" href="#on-2026-11-25-handoff" aria-label="Link to “Pass each step what the step before it decided”">#</a></h4>
+          <p>A step is told what the steps before it wrote and decided, within a bound, and a cut
+          note says where to read the rest. See <a href="docs.html#patterns">Patterns</a>.</p>
+
+          <h4 id="on-2026-11-25-local">Use a model on this computer <a class="anchor" href="#on-2026-11-25-local" aria-label="Link to “Use a model on this computer”">#</a></h4>
+          <p>Tried on Linux against servers that answer as Ollama does, not yet against Ollama
+          itself: mktext's own agent finds Ollama, LM Studio, llama.cpp or vLLM in one press, with no
+          key. A small model gets fewer tools and shorter turns. See
+          <a href="guides.html#offline">Work offline</a>.</p>
+
+          <h4 id="on-2026-11-25-own-agent">Talk to mktext's own agent in the window <a class="anchor" href="#on-2026-11-25-own-agent" aria-label="Link to “Talk to mktext's own agent in the window”">#</a></h4>
+          <p>Press <em>Talking to</em>, then a provider's chip, and choose a model: mktext's own
+          agent answers in the Agents pane. Each answer is a record in <code>agents/mktext/</code>.
+          See <a href="docs.html#mktext-ask">mktext's own agent</a>.</p>
+        </section>
+
+        <section class="topic update" id="on-2026-11-23">
+          <h3><time datetime="2026-11-23">23 November 2026</time> <a class="anchor" href="#on-2026-11-23" aria-label="Link to “23 November 2026”">#</a></h3>
+          <p class="lede">Patterns across your tools, your record offered to your agents, and your
+          own keys.</p>
+
+          <h4 id="on-2026-11-23-patterns">Plan work across your tools in one note <a class="anchor" href="#on-2026-11-23-patterns" aria-label="Link to “Plan work across your tools in one note”">#</a></h4>
+          <p>A pattern is a note that plans work step by step, each step with its tool and what it
+          may do. <em>▶ Run</em> runs it from its drawing, and <code>mktext run</code> from a
+          terminal. See <a href="docs.html#patterns">Patterns</a>.</p>
+
+          <h4 id="on-2026-11-23-record">Offer your record to your agents <a class="anchor" href="#on-2026-11-23-record" aria-label="Link to “Offer your record to your agents”">#</a></h4>
+          <p><code>mktext mcp</code> lets claude, codex or cursor-agent search your notes,
+          conversations and decisions, and only read them. See
+          <a href="docs.html#record-for-agents">Your record, for your agents</a>.</p>
+
+          <h4 id="on-2026-11-23-keys">Bring your own key, kept in your keychain <a class="anchor" href="#on-2026-11-23-keys" aria-label="Link to “Bring your own key, kept in your keychain”">#</a></h4>
+          <p>Add a provider with your key, and its models are listed on a press. The key is kept in
+          your system's keychain, and mktext's own agent asks that provider from a terminal. See
+          <a href="docs.html#models">Models and keys</a>.</p>
+        </section>
+      </article>
+    </div>
+    <script type="module" src="docs.js"></script>
+  </body>
+</html>
