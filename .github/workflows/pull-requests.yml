@@ -1,0 +1,32 @@
+# mktext's source is private for now, so this repository takes no code contributions: a pull
+# request is thanked, told why, and closed. Nothing from the pull request is checked out or run,
+# which is what makes pull_request_target safe here.
+#
+# Kept from mktext's private source (public/mktext-app/) and published by its
+# scripts/publish-public-repo.sh: an edit made here is replaced on the next publish.
+
+name: Pull requests
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Thank, explain and close
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const pull = context.payload.pull_request;
+            const SAID =
+              "Thank you for wanting to help. This repository holds mktext's releases, not its source, which is " +
+              "private for now, so it takes no code contributions, and this pull request is closed. An idea, or " +
+              "the fix you have in mind, is very welcome as an issue: " +
+              "https://github.com/fieldvane/mktext-app/issues/new/choose";
+            await github.rest.issues.createComment({ ...context.repo, issue_number: pull.number, body: SAID });
+            await github.rest.pulls.update({ ...context.repo, pull_number: pull.number, state: "closed" });

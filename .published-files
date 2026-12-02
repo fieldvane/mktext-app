@@ -1,0 +1,16 @@
+# The files scripts/publish-public-repo.sh publishes here from mktext's source, one a line.
+# Each is replaced by the next publish, and removed once the source no longer holds it.
+# Nothing else here is touched by it.
+.github/ISSUE_TEMPLATE/bug.yml
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature.yml
+.github/ISSUE_TEMPLATE/feedback.yml
+.github/PULL_REQUEST_TEMPLATE.md
+.github/workflows/pull-requests.yml
+.github/workflows/stale.yml
+.github/workflows/triage.yml
+LICENSE
+README.md
+SECURITY.md
+images/hero-night.png
+labels.json

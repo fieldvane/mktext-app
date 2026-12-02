@@ -1,0 +1,73 @@
+name: Report a bug
+description: Something in mktext does not work as it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. A security problem belongs in a private report, never here:
+        see SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Beside the name mktext at the top left of the window, and in About.
+      placeholder: "1.0.0"
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: In About, beside the version. Leave it empty if you cannot find it.
+      placeholder: "0f2387d"
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Your system and its version.
+      placeholder: "Windows 11, macOS 15, Ubuntu 24.04"
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What to do, from opening mktext, to see it happen.
+      placeholder: |
+        1. Open a folder
+        2. ...
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed mktext
+      options:
+        - Windows setup (.exe)
+        - Windows MSI (.msi)
+        - macOS (.dmg)
+        - AppImage
+        - .deb
+        - .rpm
+        - AUR (mktext-bin)
+        - Install script
+        - Built from source
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Drag pictures in here. Leave out anything from your notes you would rather keep private.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Before you send it
+      options:
+        - label: I searched existing issues, and this is not one of them.
+          required: true

@@ -1,0 +1,45 @@
+# An issue that waits for information from its author (needs-info) and hears nothing for 14 days
+# is warned and labelled stale; 7 days after that it is closed. Any other issue, and every pull
+# request, is never touched. The author's reply takes both labels away (triage.yml) and opens
+# again one this closed.
+#
+# Kept from mktext's private source (public/mktext-app/) and published by its
+# scripts/publish-public-repo.sh: an edit made here is replaced on the next publish.
+
+name: Close what waits too long for an answer
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+# issues: write to warn, label and close; actions: write, as the action's README recommends, to
+# keep its own state between runs in the Actions cache. GitHub turns a public repository's
+# scheduled workflows off after 60 days without activity there; a release counts, as its commit
+# of latest.json to main does.
+permissions:
+  issues: write
+  actions: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Warn, then close, issues waiting on their author
+        uses: actions/stale@4391f3da665fdf50b6810c1a66712fb9ba21aa93 # v11.0.0
+        with:
+          only-labels: needs-info
+          days-before-issue-stale: 14
+          days-before-issue-close: 7
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          stale-issue-label: stale
+          remove-issue-stale-when-updated: true
+          close-issue-reason: not_planned
+          stale-issue-message: >-
+            This issue has waited two weeks for an answer from you. If nothing is said here in the
+            next 7 days, it will be closed. A reply keeps it open, and a reply after it closes opens
+            it again.
+          close-issue-message: >-
+            Closed because it waited three weeks for an answer. Nothing is lost: reply here whenever
+            you have one, and it opens again.

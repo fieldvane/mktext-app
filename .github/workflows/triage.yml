@@ -1,0 +1,104 @@
+# A new issue is labelled needs-triage and answered once, in the words for its kind (the label its
+# form gave it). A bug with no version is also labelled needs-info and asked for one; the author's
+# reply takes needs-info away (and stale, which stale.yml adds), and opens the issue again if
+# stale.yml closed it for waiting.
+#
+# Kept from mktext's private source (public/mktext-app/) and published by its
+# scripts/publish-public-repo.sh: an edit made here is replaced on the next publish.
+
+name: Triage
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+jobs:
+  acknowledge:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label the issue and say what happens next
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const labels = (issue.labels ?? []).map((label) => (typeof label === "string" ? label : label.name));
+            const kind = ["bug", "enhancement", "feedback"].find((one) => labels.includes(one)) ?? "other";
+            const UNTIL_READ = "Until someone has read it, it is labelled `needs-triage`.";
+            const said = {
+              bug:
+                "Thank you for reporting this. Someone who builds mktext will read it and try to make it happen here. " +
+                "Once it does, it is labelled `confirmed`; once a fix is made, `fixed-in-next`, and with updates on, " +
+                "mktext tells you when that release is out. " + UNTIL_READ,
+              enhancement:
+                "Thank you for the idea. It will be read and weighed against what mktext is for, and you will hear " +
+                "here whether it is planned, and why if it is not. " + UNTIL_READ,
+              feedback:
+                "Thank you for telling us. The people who build mktext read every one of these, and rough edges like " +
+                "this are how the next version gets better. If it turns out to be a bug or an idea, it is relabelled " +
+                "here. " + UNTIL_READ,
+              other: "Thank you for opening this. Someone who builds mktext will read it and answer here. " + UNTIL_READ,
+            };
+            const ASK_FOR_THE_VERSION =
+              "One thing first: **which version of mktext are you running?** It is beside the name *mktext* at the " +
+              "top left of the window, and in About. Reply here with it, and the `needs-info` label goes by itself. " +
+              "An issue waiting for an answer is closed after three weeks without one; a reply opens it again.";
+
+            // What the form's field says: the text under its heading, up to the next one. A field left
+            // empty is said as `_No response_`.
+            const VERSION_HEADING = "### Version";
+            const answered = (body, heading) => {
+              const lines = (body ?? "").split(/\r?\n/u);
+              const at = lines.findIndex((line) => line.trim() === heading);
+              if (at < 0) return "";
+              const under = [];
+              for (const line of lines.slice(at + 1)) {
+                if (line.startsWith("### ")) break;
+                under.push(line);
+              }
+              const value = under.join("\n").trim();
+              return value === "_No response_" ? "" : value;
+            };
+
+            const add = ["needs-triage"];
+            let reply = said[kind];
+            if (kind === "bug" && answered(issue.body, VERSION_HEADING) === "") {
+              add.push("needs-info");
+              reply += "\n\n" + ASK_FOR_THE_VERSION;
+            }
+            await github.rest.issues.addLabels({ ...context.repo, issue_number: issue.number, labels: add });
+            await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: reply });
+
+  answered:
+    if: github.event_name == 'issue_comment' && !github.event.issue.pull_request && github.event.comment.user.login == github.event.issue.user.login
+    runs-on: ubuntu-latest
+    steps:
+      - name: The author answered, so the issue no longer waits on them
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const comment = context.payload.comment;
+            if (issue.pull_request || comment.user.login !== issue.user.login) return;
+            const labels = (issue.labels ?? []).map((label) => (typeof label === "string" ? label : label.name));
+            if (!labels.includes("needs-info")) return;
+            for (const name of ["needs-info", "stale"].filter((one) => labels.includes(one))) {
+              try {
+                await github.rest.issues.removeLabel({ ...context.repo, issue_number: issue.number, name });
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+            }
+            // Opened again only when stale.yml closed it for waiting — closed by the workflows' bot,
+            // as not planned, while labelled stale — never one a person closed, warned or not.
+            if (issue.state === "closed" && labels.includes("stale")) {
+              const { data: now } = await github.rest.issues.get({ ...context.repo, issue_number: issue.number });
+              if (now.state === "closed" && now.closed_by?.login === "github-actions[bot]" && now.state_reason === "not_planned") {
+                await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: "open" });
+              }
+            }

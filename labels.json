@@ -1,0 +1,13 @@
+[
+  { "name": "bug", "color": "d73a4a", "description": "Something in mktext does not work as it should" },
+  { "name": "enhancement", "color": "a2eeef", "description": "A new feature, or a change to one" },
+  { "name": "feedback", "color": "c5def5", "description": "A complaint, a rough edge, or how mktext feels to use" },
+  { "name": "needs-triage", "color": "fbca04", "description": "Not yet read by the people who build mktext" },
+  { "name": "needs-info", "color": "d876e3", "description": "Waiting on an answer from the reporter; closed after three weeks without one" },
+  { "name": "confirmed", "color": "0e8a16", "description": "Reproduced, or agreed to be worth doing" },
+  { "name": "duplicate", "color": "cfd3d7", "description": "Already reported in another issue" },
+  { "name": "wontfix", "color": "ffffff", "description": "Will not be changed, with the reason said in the issue" },
+  { "name": "fixed-in-next", "color": "1d76db", "description": "Fixed, and arrives with the next release" },
+  { "name": "question", "color": "7057ff", "description": "A question rather than a report" },
+  { "name": "stale", "color": "ededed", "description": "Waited 14 days for information; closed 7 days later without a reply" }
+]

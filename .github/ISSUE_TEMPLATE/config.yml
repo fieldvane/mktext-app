@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://fieldvane.github.io/mktext-app/docs.html
+    about: Every feature, how to install, and what to do when something goes wrong.
+  - name: Report a security problem privately
+    url: https://github.com/fieldvane/mktext-app/security/advisories/new
+    about: Never in a public issue. Only the people who build mktext can read it.

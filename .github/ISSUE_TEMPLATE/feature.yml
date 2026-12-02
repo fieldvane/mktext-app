@@ -1,0 +1,45 @@
+name: Ask for a feature
+description: Something mktext could do, or do differently.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. The problem matters more than the idea: say what gets in your way, then the
+        idea that would help.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Optional. Beside the name mktext at the top left of the window, and in About.
+      placeholder: "1.0.0"
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: Optional. In About, beside the version.
+      placeholder: "0f2387d"
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Optional. Your system and its version.
+      placeholder: "Windows 11, macOS 15, Ubuntu 24.04"
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem it solves
+      description: What you are trying to do, and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What mktext could do about it.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Anything you tried instead, or another way it could work.

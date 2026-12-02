@@ -1,0 +1,35 @@
+name: Tell us what bothers you
+description: A complaint, a rough edge, or something that feels wrong. Not quite a bug, not quite a feature.
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Say it plainly. Rough edges are how the next version gets better, and nobody here will
+        mind.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Optional. Beside the name mktext at the top left of the window, and in About.
+      placeholder: "1.0.0"
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: Optional. In About, beside the version.
+      placeholder: "0f2387d"
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Optional. Your system and its version.
+      placeholder: "Windows 11, macOS 15, Ubuntu 24.04"
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What bothers you
+      description: What it is, where you met it, and how it should feel instead.
+    validations:
+      required: true

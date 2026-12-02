@@ -1,0 +1,66 @@
+mktext licence
+
+Copyright (c) 2026 Fieldvane Technologies Inc. All rights reserved.
+
+This licence is between you and Fieldvane Technologies Inc., of Canada
+("Fieldvane"), which makes mktext and holds its copyright. "The software" means
+mktext: the desktop application, its command-line program, and everything that
+comes with them in an official release file. By installing or using the
+software, you accept this licence.
+
+1. Free to use. Fieldvane gives you a free, non-exclusive, non-transferable
+   licence to install and use the software, for personal and for commercial
+   purposes, on any number of computers, virtual machines, containers and CI
+   runners that you own, control or use. There is no fee.
+
+2. Your files are yours. The notes, folders and other files you write or open
+   with the software belong to you, and this licence claims nothing over them.
+   The files the software creates in your folders are yours to change, use and
+   share as you like, including the welcome notes, the starter agents and
+   patterns, and the record it keeps of your work.
+
+3. Passing it on. You may give copies of the software to others only
+   unmodified, and only as the official release files published at
+   https://github.com/fieldvane/mktext-app/releases, with this licence
+   included. A package-manager recipe (such as mktext-bin on the AUR) may fetch
+   those files from that address and install their contents unchanged, for use
+   on your own machines.
+
+4. What you may not do. You may not modify the software or make works based on
+   it, and you may not sell, rent, lease or sublicense it. Extensions, themes,
+   patterns and agents that work with the software through its documented
+   interfaces are allowed, and are not works based on it.
+
+5. The source code. The software's source code is not public. This licence
+   grants no rights to the source code, and no rights to the software beyond
+   those it states. Fieldvane keeps every other right.
+
+6. Other people's components. The software includes components made by others
+   and distributed under their own licences, listed with their texts in
+   THIRD_PARTY_NOTICES.txt. Those licences govern those components, and nothing
+   in this licence limits the rights they give you.
+
+7. Updates and other services. Updates to the software are covered by this
+   licence. The services and tools the software works with, such as GitHub,
+   Hugging Face, model providers, claude, codex, gh and gzero, are under their
+   own terms, between you and those who provide them.
+
+8. No warranty. TO THE EXTENT THE LAW ALLOWS, THE SOFTWARE IS PROVIDED "AS IS",
+   WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+   TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+   NON-INFRINGEMENT.
+
+9. No liability. TO THE FULLEST EXTENT THE LAW ALLOWS, IN NO EVENT SHALL
+   FIELDVANE TECHNOLOGIES INC. OR ITS CONTRIBUTORS BE LIABLE FOR ANY CLAIM,
+   DAMAGES OR OTHER LIABILITY, INCLUDING ANY LOSS OF DATA, WHETHER IN AN ACTION
+   OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH
+   THE SOFTWARE OR THE USE OF OR OTHER DEALINGS IN THE SOFTWARE.
+
+10. When it ends. This licence ends automatically if you break any of its
+    terms. You must then stop using the software and delete every copy you
+    have. Sections 2, 5, 6 and 8 to 11 still apply after it ends.
+
+11. Law. This licence is governed by the laws of the Province of British
+    Columbia and the federal laws of Canada applicable there, and the courts of
+    British Columbia have jurisdiction. If a court finds any part of it
+    unenforceable, the rest still applies.
